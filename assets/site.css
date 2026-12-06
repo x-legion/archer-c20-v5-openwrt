@@ -6,7 +6,7 @@
 
 :root{
   --p-bg:#eeeeeb; --p-surface:#e1e1dd; --p-ink:#1c1d1f; --p-muted:#5c5e62;
-  --p-accent:#c2501b; --p-accent-ink:#ffffff;
+  --p-accent:#b04a17; --p-accent-ink:#ffffff;
   --p-inv-bg:#1c1d1f; --p-inv-surface:#28292b; --p-inv-ink:#eeeeeb; --p-inv-muted:#a2a3a1;
 
   --font-display:"Funnel Display",ui-sans-serif,system-ui,sans-serif;
@@ -234,7 +234,7 @@ html.armed .beat.is-on{opacity:1}
   display:block; height:100%; width:100%; background:var(--p-accent);
   transform:scaleX(0); transform-origin:left;
 }
-.bench-stages{display:flex; justify-content:space-between; font-size:.68rem; color:#7b7c80; letter-spacing:.02em}
+.bench-stages{display:flex; justify-content:space-between; font-size:.68rem; color:var(--p-muted); letter-spacing:.02em}
 .bench-stages span{transition:color .3s var(--ease)}
 .bench-stages span.is-on{color:var(--p-accent)}
 .flash-tail{margin-top:clamp(28px,4vh,44px); font-size:.9375rem; color:var(--p-muted); max-width:52ch}

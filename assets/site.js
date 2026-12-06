@@ -33,7 +33,7 @@ function initScene(mount) {
     }
 
     const ink = 0x1c1d1f;
-    const accent = 0xc2501b;
+    const accent = 0xb04a17;
 
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 
