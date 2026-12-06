@@ -3,8 +3,10 @@
 A ready-to-serve TFTP recovery image for **one** board: the TP-Link Archer C20 **v5** (US or EU).
 It installs OpenWrt 24.10.8 over TFTP — the method that keeps the vendor bootloader in place.
 
+**Download:** [**`tp_recovery.bin` from the release**](https://github.com/x-legion/archer-c20-v5-openwrt/releases/latest/download/tp_recovery.bin) — 6,029,627 bytes, or from [the site](https://x-legion.github.io/archer-c20-v5-openwrt/tp_recovery.bin). Same file, same checksum.<br>
 **Walkthrough:** [English](GUIDE.md) · [বাংলা](GUIDE.bn.md)<br>
-**Website:** https://x-legion.github.io/archer-c20-v5-openwrt/ — the guide there has an **EN / বাংলা** toggle.
+**Website:** https://x-legion.github.io/archer-c20-v5-openwrt/ — the guide there has an **EN / বাংলা** toggle.<br>
+**Release:** https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v24.10.8 — the image plus `checksums.txt`, `verify.py` and `tftp-serve.py`
 
 > [!TIP]
 > **New to flashing?** Read [`GUIDE.md`](GUIDE.md) (or [`GUIDE.bn.md`](GUIDE.bn.md)) first. It assumes

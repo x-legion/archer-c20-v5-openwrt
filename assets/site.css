@@ -7,7 +7,7 @@
 :root{
   --p-bg:#eeeeeb; --p-surface:#e1e1dd; --p-ink:#1c1d1f; --p-muted:#5c5e62;
   --p-accent:#b04a17; --p-accent-ink:#ffffff;
-  --p-inv-bg:#1c1d1f; --p-inv-surface:#28292b; --p-inv-ink:#eeeeeb; --p-inv-muted:#a2a3a1;
+  --p-inv-bg:#1c1d1f; --p-inv-surface:#28292b; --p-inv-ink:#eeeeeb; --p-inv-muted:#b6b7b5;
 
   --font-display:"Funnel Display",ui-sans-serif,system-ui,sans-serif;
   --font-text:"Funnel Sans",ui-sans-serif,system-ui,sans-serif;
@@ -487,3 +487,6 @@ html[lang="bn"] .doc-aside-meta{line-height:1.7}
 }
 .hero-alt{margin-top:clamp(14px,2vh,20px); font-size:.9375rem; color:var(--p-muted)}
 .hero-alt a{color:var(--p-ink)}
+.close-alt{margin-top:clamp(20px,3vh,28px); max-width:56ch; font-size:.9375rem; color:var(--p-inv-muted)}
+.close-alt a{color:var(--p-inv-ink)}
+.close-alt .mono{white-space:nowrap}
