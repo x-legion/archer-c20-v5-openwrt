@@ -501,7 +501,7 @@ through TP-Link web recovery at <code>192.168.0.1</code>.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="আগে-এই-তিনটি-নিয়ম-পড়ুন">আগে এই তিনটি নিয়ম পড়ুন</h2>
+<h2 id="bn-আগে-এই-তিনটি-নিয়ম-পড়ুন">আগে এই তিনটি নিয়ম পড়ুন</h2>
 <ol>
 <li><strong>শুধুমাত্র <code>Ver: 5.0</code>-এর জন্য।</strong> রাউটারের নিচের স্টিকারে দেখুন। লেখা থাকলে ১.০, ২.০, ৩.০ বা
    ৪.০ — থামুন। এই ফাইলটি অন্য বোর্ডের, ব্যবহার করলে ক্ষতি হবে।</li>
@@ -514,7 +514,7 @@ through TP-Link web recovery at <code>192.168.0.1</code>.</p>
 ফার্মওয়্যার লেখা মানেই কিছুটা ঝুঁকি। নিচের পদ্ধতিটি এই মডেলের জন্য সবচেয়ে নিরাপদ — ভেন্ডরের
 বুটলোডার কখনও মুছে যায় না, তাই আবার চেষ্টা করা যায়। তবে নিয়ম মেনে চললেই এটি কাজ করবে।</p>
 </blockquote>
-<h2 id="যা-যা-লাগবে">যা যা লাগবে</h2>
+<h2 id="bn-যা-যা-লাগবে">যা যা লাগবে</h2>
 <table>
 <thead>
 <tr>
@@ -542,7 +542,7 @@ through TP-Link web recovery at <code>192.168.0.1</code>.</p>
 </tbody>
 </table>
 <p>বাকি সব — ফাইল, চেকসাম, TFTP সার্ভার, যাচাই করার প্রোগ্রাম — এই রিপোজিটরিতেই আছে।</p>
-<h2 id="ধাপ-১--রাউটারের-নিচের-লেবেল-দেখুন">ধাপ ১ — রাউটারের নিচের লেবেল দেখুন</h2>
+<h2 id="bn-ধাপ-১--রাউটারের-নিচের-লেবেল-দেখুন">ধাপ ১ — রাউটারের নিচের লেবেল দেখুন</h2>
 <p>রাউটারটি উল্টে দিন। স্টিকারে <strong>Model</strong> আর <strong>Ver:</strong> লেখা লাইনটি খুঁজুন:</p>
 <pre><code>Model: Archer C20        Ver: 5.0
 </code></pre>
@@ -550,7 +550,7 @@ through TP-Link web recovery at <code>192.168.0.1</code>.</p>
 <li><code>Ver: 5.0</code> → ঠিক আছে, এগিয়ে যান।</li>
 <li>অন্য কিছু → <strong>এখানেই থামুন।</strong> এই ফাইল শুধু v5-এর জন্য।</li>
 </ul>
-<h2 id="ধাপ-২--ফাইল-ডাউনলোড-করে-যাচাই-করুন">ধাপ ২ — ফাইল ডাউনলোড করে যাচাই করুন</h2>
+<h2 id="bn-ধাপ-২--ফাইল-ডাউনলোড-করে-যাচাই-করুন">ধাপ ২ — ফাইল ডাউনলোড করে যাচাই করুন</h2>
 <ol>
 <li>এই রিপোজিটরি থেকে <strong><a href="tp_recovery.bin"><code>tp_recovery.bin</code></a></strong> ডাউনলোড করুন।</li>
 <li><strong><a href="checksums.txt"><code>checksums.txt</code></a></strong>-এ দেওয়া ফিঙ্গারপ্রিন্টের সাথে মিলিয়ে দেখুন। <strong>প্রতিটি
@@ -597,11 +597,11 @@ md5 tp_recovery.bin
 সামান্য অমিল হলেও ডাউনলোড নষ্ট। মুছে ফেলে আবার ডাউনলোড করুন। যে ফাইল এই যাচাইয়ে পাস করে না,
 সেটি কখনও ফ্ল্যাশ করবেন না।</p>
 </blockquote>
-<h2 id="ধাপ-৩--ল্যাপটপকে-192168066-অ্যাড্রেস-দিন">ধাপ ৩ — ল্যাপটপকে <code>192.168.0.66</code> অ্যাড্রেস দিন</h2>
+<h2 id="bn-ধাপ-৩--ল্যাপটপকে-192168066-অ্যাড্রেস-দিন">ধাপ ৩ — ল্যাপটপকে <code>192.168.0.66</code> অ্যাড্রেস দিন</h2>
 <p>রাউটার যখন রিকভারি মোডে ওঠে, তখন সে ঠিক <strong><code>192.168.0.66</code></strong> অ্যাড্রেসে একটি সার্ভার খোঁজে। সেই
 সার্ভারটি আপনার ল্যাপটপ — তাই কয়েক মিনিটের জন্য ল্যাপটপকে এই অ্যাড্রেসটি দিতে হবে। একে স্ট্যাটিক
 IP অ্যাড্রেস বলে, আর কাজটা পাঁচ ক্লিকের।</p>
-<h3 id="windows-10--11">Windows 10 / 11</h3>
+<h3 id="bn-windows-10--11">Windows 10 / 11</h3>
 <ol>
 <li><code>Win + R</code> চাপুন, <code>ncpa.cpl</code> লিখে Enter দিন। নেটওয়ার্ক অ্যাডাপ্টারের উইন্ডো খুলবে।</li>
 <li><strong>Ethernet</strong> (কেবলেরটি, Wi-Fi নয়) নামের অ্যাডাপ্টারে রাইট-ক্লিক → <strong>Properties</strong>।</li>
@@ -618,7 +618,7 @@ IP অ্যাড্রেস বলে, আর কাজটা পাঁচ �
 এই সময় ওই কেবল দিয়ে ল্যাপটপে ইন্টারনেট থাকবে না। এটি স্বাভাবিক এবং ধাপ ৬ পর্যন্তই। বাকি সব
 কাজের জন্য আপনার Wi-Fi আগের মতোই চলবে।</p>
 </blockquote>
-<h3 id="linux">Linux</h3>
+<h3 id="bn-linux">Linux</h3>
 <p>আগে ইন্টারফেসের নাম দেখে নিন (<code>ip link</code>), তারপর — ধরুন নাম <code>eth0</code>:</p>
 <pre><code class="language-bash">sudo ip addr add 192.168.0.66/24 dev eth0
 sudo ip link set eth0 up
@@ -629,16 +629,16 @@ ip addr show eth0 | grep 192.168.0.66     # অ্যাড্রেসটি �
     ipv4.method manual ipv4.addresses 192.168.0.66/24 ipv4.gateway &quot;&quot;
 nmcli con up &quot;Wired connection 1&quot;
 </code></pre>
-<h3 id="macos">macOS</h3>
+<h3 id="bn-macos">macOS</h3>
 <ol>
 <li>System Settings → Network → আপনার <strong>Ethernet</strong> সার্ভিস → <strong>Details…</strong></li>
 <li><strong>TCP/IP</strong> → <em>Configure IPv4</em>: <strong>Manually</strong></li>
 <li>IP address <code>192.168.0.66</code>, Subnet mask <code>255.255.255.0</code>, Router খালি → <strong>OK</strong>।</li>
 </ol>
-<h2 id="ধাপ-৪--একটি-tftp-সার্ভার-চালু-করুন">ধাপ ৪ — একটি TFTP সার্ভার চালু করুন</h2>
+<h2 id="bn-ধাপ-৪--একটি-tftp-সার্ভার-চালু-করুন">ধাপ ৪ — একটি TFTP সার্ভার চালু করুন</h2>
 <p>TFTP সার্ভার হলো ছোট একটি প্রোগ্রাম, যা যে কেউ চাইলে তাকে একটি ফাইল দিয়ে দেয়। রাউটার চাইবে;
 আপনার ল্যাপটপকে উত্তর দিতে হবে। নিজের সিস্টেম বেছে নিন।</p>
-<h3 id="windows--tftpd64-সবচেয়ে-সহজ-উপায়">Windows — Tftpd64, সবচেয়ে সহজ উপায়</h3>
+<h3 id="bn-windows--tftpd64-সবচেয়ে-সহজ-উপায়">Windows — Tftpd64, সবচেয়ে সহজ উপায়</h3>
 <p>বেশিরভাগ মানুষ এটাই ব্যবহার করেন। ছোট একটি প্রোগ্রাম, উইন্ডোতে ক্লিক করে কাজ চলে — কিছু টাইপ
 করতে হয় না।</p>
 <ol>
@@ -678,7 +678,7 @@ nmcli con up &quot;Wired connection 1&quot;
 রাউটার চাওয়ার পরেও Log Viewer খালি থাকলে দুটি জিনিস দেখুন: <strong>Server Interfaces</strong>-এ
 <code>192.168.0.66</code> আছে কি না, এবং ফায়ারওয়াল অনুমতি দিয়েছে কি না।</p>
 </blockquote>
-<h3 id="linux--tftpd-hpa-অথবা-আমাদের-python-সার্ভার">Linux — tftpd-hpa অথবা আমাদের Python সার্ভার</h3>
+<h3 id="bn-linux--tftpd-hpa-অথবা-আমাদের-python-সার্ভার">Linux — tftpd-hpa অথবা আমাদের Python সার্ভার</h3>
 <p>দুটোর যেকোনোটি চলবে। <code>tftpd-hpa</code> হলো প্রচলিতটি:</p>
 <pre><code class="language-bash">sudo apt install tftpd-hpa                       # Debian, Ubuntu, Mint
 sudo sed -i 's|^TFTP_DIRECTORY=.*|TFTP_DIRECTORY=&quot;'&quot;$PWD&quot;'&quot;|' /etc/default/tftpd-hpa
@@ -701,12 +701,12 @@ sudo systemctl status tftpd-hpa --no-pager       # active (running) দেখা
 <code>.bin.bin</code> নেই, বড় হাতের অক্ষর নেই। আর ফায়ারওয়ালে লোকাল নেটওয়ার্ক থেকে <strong>UDP পোর্ট 69</strong>
 খোলা থাকতে হবে।</p>
 </blockquote>
-<h3 id="macos--বিল্ট-ইন-সার্ভার">macOS — বিল্ট-ইন সার্ভার</h3>
+<h3 id="bn-macos--বিল্ট-ইন-সার্ভার">macOS — বিল্ট-ইন সার্ভার</h3>
 <pre><code class="language-bash">sudo launchctl load -w /System/Library/LaunchDaemons/tftp.plist
 </code></pre>
 <p><code>/etc/inetd.conf</code>-এ <code>tftp</code> লাইনটি আনকমেন্ট করে ফোল্ডারটি দেখিয়ে দিন, তারপর
 <code>log stream --predicate 'process == "tftpd"'</code> দিয়ে লগ দেখুন।</p>
-<h2 id="ধাপ-৫--রিসেটের-পালা">ধাপ ৫ — রিসেটের পালা</h2>
+<h2 id="bn-ধাপ-৫--রিসেটের-পালা">ধাপ ৫ — রিসেটের পালা</h2>
 <p>সব সিস্টেমে একই।</p>
 <ol>
 <li><strong>রাউটারের পাওয়ার খুলে ফেলুন।</strong> সব বন্ধ।</li>
@@ -718,7 +718,7 @@ sudo systemctl status tftpd-hpa --no-pager       # active (running) দেখা
 </ol>
 <p>রাউটার ফাইলটি নেওয়া ও লেখার সময় লাইটগুলো দ্রুত জ্বলবে-নিভবে। কয়েক সেকেন্ড থেকে এক মিনিট লাগতে
 পারে, এরপর রাউটার নিজে থেকেই রিবুট হয়।</p>
-<h3 id="যা-দেখা-উচিত">যা দেখা উচিত</h3>
+<h3 id="bn-যা-দেখা-উচিত">যা দেখা উচিত</h3>
 <pre><code>Rcvd RRQ for /tp_recovery.bin from 192.168.0.2:1024     ← Windows-এ Tftpd64
 </code></pre>
 <pre><code>[15:55:57] RRQ from 192.168.0.2:1024 'tp_recovery.bin'  ← Linux-এ tftp-serve.py
@@ -726,13 +726,13 @@ sudo systemctl status tftpd-hpa --no-pager       # active (running) দেখা
 [15:56:04]   -&gt; transfer complete (6029627 bytes)
 </code></pre>
 <p><code>192.168.0.2</code> হলো আপনার রাউটার। কিছুই না দেখালে
-<a href="#কিছু-ভুল-হলে">কিছু ভুল হলে</a> অংশে যান।</p>
+<a href="#bn-কিছু-ভুল-হলে">কিছু ভুল হলে</a> অংশে যান।</p>
 <blockquote>
 <p>[!WARNING]
 রিকোয়েস্ট পাওয়ার পর থেকে রিবুট শেষ হওয়া পর্যন্ত পাওয়ার ধরবেন না — এক মিনিট কিছুই ঘটছে বলে মনে
 না হলেও।</p>
 </blockquote>
-<h2 id="ধাপ-৬--openwrt-এ-ঢুকুন">ধাপ ৬ — OpenWrt-এ ঢুকুন</h2>
+<h2 id="bn-ধাপ-৬--openwrt-এ-ঢুকুন">ধাপ ৬ — OpenWrt-এ ঢুকুন</h2>
 <ol>
 <li>ল্যাপটপের নেটওয়ার্ক সেটিংস আবার স্বয়ংক্রিয় (DHCP)-এ ফিরিয়ে দিন: Windows-এ একই <code>ncpa.cpl</code>
    উইন্ডো → <strong>Obtain an IP address automatically</strong>; Linux-এ
@@ -751,7 +751,7 @@ Administration</strong>-এ গিয়ে একটি পাসওয়া�
 </blockquote>
 <p><strong>Windows-এ মনে রাখবেন:</strong> Tftpd64 বন্ধ করুন (ট্রে আইকনে রাইট-ক্লিক → Exit) এবং অ্যাডাপ্টার আবার
 DHCP-তে ফিরিয়ে দিন, নইলে ওই কম্পিউটার <code>192.168.0.66</code>-তেই আটকে থাকবে।</p>
-<h2 id="কিছু-ভুল-হলে">কিছু ভুল হলে</h2>
+<h2 id="bn-কিছু-ভুল-হলে">কিছু ভুল হলে</h2>
 <table>
 <thead>
 <tr>
@@ -803,7 +803,7 @@ DHCP-তে ফিরিয়ে দিন, নইলে ওই কম্পি
 </tr>
 </tbody>
 </table>
-<h3 id="যে-একটি-ভুলে-এই-বোর্ডগুলো-নষ্ট-হয়">যে একটি ভুলে এই বোর্ডগুলো নষ্ট হয়</h3>
+<h3 id="bn-যে-একটি-ভুলে-এই-বোর্ডগুলো-নষ্ট-হয়">যে একটি ভুলে এই বোর্ডগুলো নষ্ট হয়</h3>
 <p>TP-Link-এর <strong>স্টক ওয়েব ইন্টারফেসে</strong> OpenWrt-এর <strong><code>sysupgrade.bin</code></strong> আপলোড করা। ওই পেজ ভেতরে
 ভেন্ডর বুটলোডার থাকা ইমেজ আশা করে, প্রায় যেকোনো কিছু মেনে নেয়, অর্ধেক লিখে থেমে যায়। "bricked
 C20 v5" থ্রেডগুলোর বেশিরভাগের কারণ এটিই।</p>
@@ -811,12 +811,12 @@ C20 v5" থ্রেডগুলোর বেশিরভাগের কার�
 <p>[!CAUTION]
 TFTP, আপগ্রেড বক্স নয়। স্টক ওয়েব UI-তে কখনও খালি sysupgrade ফাইল দেবেন না।</p>
 </blockquote>
-<h2 id="tp-link-এর-ফার্মওয়্যারে-ফিরে-যাওয়া-ঐচ্ছিক">TP-Link-এর ফার্মওয়্যারে ফিরে যাওয়া (ঐচ্ছিক)</h2>
+<h2 id="bn-tp-link-এর-ফার্মওয়্যারে-ফিরে-যাওয়া-ঐচ্ছিক">TP-Link-এর ফার্মওয়্যারে ফিরে যাওয়া (ঐচ্ছিক)</h2>
 <p>যেতে হবে না। তবু চাইলে: TP-Link থেকে স্টক <code>Archer C20(US)_V5</code> ফার্মওয়্যার ডাউনলোড করুন,
 <a href="README.md">README</a>-এ বর্ণিত <code>boot.bin</code> বানান, এবং একই TFTP পদ্ধতিতে বা <code>192.168.0.1</code>-এর TP-Link
 ওয়েব রিকভারি দিয়ে ফ্ল্যাশ করুন।</p>
 <p>যেভাবেই হোক <code>tp_recovery.bin</code> আপনার ডিস্কে রেখে দিন। OpenWrt-এ ফেরার পথ এটি।</p>
-<h2 id="সৎ-ছোট্ট-কথা">সৎ ছোট্ট কথা</h2>
+<h2 id="bn-সৎ-ছোট্ট-কথা">সৎ ছোট্ট কথা</h2>
 <ul>
 <li>এই ইমেজটি অফিসিয়াল OpenWrt <code>24.10.8</code> sysupgrade ইমেজ এবং স্টক বুটলোডার ডাম্প থেকে তৈরি, এবং
   এর গঠন বাইট ধরে ধরে যাচাই করা হয়েছে (<code>verify.py</code>)। <strong>রক্ষক নিজে এটি কোনো আসল রাউটারে চালিয়ে

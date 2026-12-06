@@ -62,6 +62,13 @@ def add_heading_ids(body: str) -> str:
     return re.sub(r"<(h[1-4])([^>]*)>(.*?)</\1>", repl, body, flags=re.S)
 
 
+def prefix_ids(body: str, prefix: str) -> str:
+    """Keep ids unique when two languages share a heading (windows-10--11 exists twice)."""
+    body = re.sub(r'id="([^"]+)"', lambda m: f'id="{prefix}{m.group(1)}"', body)
+    body = re.sub(r'href="#([^"]+)"', lambda m: f'href="#{prefix}{m.group(1)}"', body)
+    return body
+
+
 def render(path: pathlib.Path):
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
@@ -79,7 +86,10 @@ def render(path: pathlib.Path):
         extensions=["tables", "fenced_code", "sane_lists", "attr_list"],
         output_format="html5",
     )
-    return title, add_heading_ids(body)
+    body = add_heading_ids(body)
+    if path.name.endswith(".bn.md"):
+        body = prefix_ids(body, "bn-")
+    return title, body
 
 
 SHELL = """<!doctype html>
