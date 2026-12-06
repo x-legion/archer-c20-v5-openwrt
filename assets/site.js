@@ -9,6 +9,28 @@
 const root = document.documentElement;
 root.classList.add('js');
 
+/* ── language switch (guide page): works even if the motion modules fail ── */
+(() => {
+  const buttons = [...document.querySelectorAll('[data-set-lang]')];
+  if (!buttons.length) return;
+  const nodes = [...document.querySelectorAll('[data-lang]')];
+  const stored = () => { try { return localStorage.getItem('c20-lang'); } catch (e) { return null; } };
+  const apply = (lang, remember) => {
+    root.lang = lang === 'bn' ? 'bn' : 'en';
+    nodes.forEach((el) => { el.hidden = el.dataset.lang !== root.lang; });
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === root.lang)));
+    if (remember) {
+      try { localStorage.setItem('c20-lang', root.lang); } catch (e) { /* private mode */ }
+      const u = new URL(location.href);
+      u.searchParams.set('lang', root.lang);
+      history.replaceState(null, '', u);
+    }
+  };
+  const fromUrl = new URL(location.href).searchParams.get('lang');
+  apply(fromUrl === 'bn' || fromUrl === 'en' ? fromUrl : (stored() || 'en'), false);
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.setLang, true)));
+})();
+
 const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
 const reduced = () => reduceQuery.matches;
 

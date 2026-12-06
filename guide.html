@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flashing OpenWrt on a TP-Link Archer C20 v5 — the beginner's guide — tp_recovery.bin</title>
-<meta name="description" content="Step-by-step, plain-language walkthrough: download the verified image, set a static address, run a TFTP server, hold reset, and reach OpenWrt at 192.168.1.1.">
+<title>Flashing OpenWrt on a TP-Link Archer C20 v5 — tp_recovery.bin</title>
+<meta name="description" content="Step-by-step walkthrough in English and Bangla: download the verified image, set a static address, run a TFTP server, hold reset, reach OpenWrt at 192.168.1.1.">
 <meta name="page-type" content="product">
 <meta name="site-kind" content="tech">
 <meta name="theme-color" content="#eeeeeb">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Flashing OpenWrt on a TP-Link Archer C20 v5 — the beginner's guide">
+<meta property="og:title" content="Flashing OpenWrt on a TP-Link Archer C20 v5">
 <meta property="og:image" content="assets/share.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="doc-page">
@@ -22,12 +22,18 @@
 
 <header class="bar">
   <a class="mark" href="index.html">tp_recovery<span>.bin</span></a>
-  <nav class="bar-nav" aria-label="Sections">
-    <a href="index.html#why">Inside</a>
-    <a href="index.html#flash">Flash</a>
-    <a href="index.html#file">Checksums</a>
-    <a href="guide.html" aria-current="page">Guide</a>
-  </nav>
+  <div class="bar-tools">
+    <nav class="bar-nav" aria-label="Sections">
+      <a href="index.html#why">Inside</a>
+      <a href="index.html#flash">Flash</a>
+      <a href="index.html#file">Checksums</a>
+      <a href="guide.html" aria-current="page">Guide</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+      <button type="button" data-set-lang="en" aria-pressed="true" title="English">EN</button>
+      <button type="button" data-set-lang="bn" aria-pressed="false" lang="bn" title="বাংলা">বাংলা</button>
+    </div>
+  </div>
   <a class="bar-gh" href="https://github.com/x-legion/archer-c20-v5-openwrt">
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.35c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.88-1.17-.88-1.17-.72-.49.05-.48.05-.48.8.06 1.22.82 1.22.82.71 1.21 1.85.86 2.3.66.07-.51.28-.86.5-1.06-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
     <span>Repository</span>
@@ -36,177 +42,353 @@
 
 <main id="main" class="doc-main">
   <div class="wrap doc-wrap">
-    <p class="doc-kicker mono">beginner's walkthrough · Archer C20 v5 only</p>
-    <h1>Flashing OpenWrt on a TP-Link Archer C20 v5 — the beginner's guide</h1>
-    <div class="doc-actions">
-      <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
-      <a class="btn btn-line" href="index.html">Back to the overview</a>
+    <div data-lang="en">
+      <p class="doc-kicker mono">beginner's walkthrough · Archer C20 v5 only</p>
+      <h1>Flashing OpenWrt on a TP-Link Archer C20 v5</h1>
+      <div class="doc-actions">
+        <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+        <a class="btn btn-line" href="index.html">Back to the overview</a>
+      </div>
     </div>
+    <div data-lang="bn" hidden>
+      <p class="doc-kicker mono">শুরুদের জন্য ধাপে ধাপে গাইড · শুধু Archer C20 v5</p>
+      <h1>TP-Link Archer C20 v5-এ OpenWrt ইনস্টল করার গাইড</h1>
+      <div class="doc-actions">
+        <a class="btn btn-solid" href="tp_recovery.bin" download>ফাইল ডাউনলোড করুন</a>
+        <a class="btn btn-line" href="index.html">ওভারভিউ পেজে ফিরে যান</a>
+      </div>
+    </div>
+
     <div class="doc-grid">
-      <article class="doc">
-<p>This guide assumes you have <strong>never</strong> used a terminal, a TFTP server, or flashed a router.
-It is written for the <strong>Archer C20 v5</strong> only. Read it once before you start, then follow it step by step.</p>
-<p>Everything you need is in this repository:</p>
+      <article class="doc" lang="en" data-lang="en">
+<blockquote>
+<p>[!TIP]
+<strong>The one-minute version.</strong> Download <code>tp_recovery.bin</code> → give your laptop the address
+<code>192.168.0.66</code> → put the file in a TFTP server's folder and start it → plug the router in while
+holding <strong>RESET</strong> → it fetches the file and installs OpenWrt by itself.</p>
+<p>If any of those words are new, keep reading. Every one of them is explained below, in order, with
+nothing assumed.</p>
+</blockquote>
+<p>You do <strong>not</strong> need to know what a terminal is, what TFTP means, or what a checksum does. You need
+one router, one cable, one laptop, and about twenty minutes.</p>
+<p><strong>This guide is written for both Windows and Linux.</strong> Every step that differs between them has both
+versions, side by side, Windows first:</p>
 <table>
 <thead>
 <tr>
-<th>file</th>
-<th>what it is</th>
+<th>Your computer</th>
+<th>Where to look</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>tp_recovery.bin</code></td>
-<td>the firmware file you will send to the router (6,029,627 bytes)</td>
+<td>🪟 <strong>Windows 10 / 11</strong> (most people)</td>
+<td><a href="#windows-10--11">Step 3 → Windows</a> · <a href="#windows--tftpd64-the-easy-way">Step 4 → Windows</a></td>
 </tr>
 <tr>
-<td><code>checksums.txt</code></td>
-<td>the fingerprints of that file, so you can prove it downloaded intact</td>
+<td>🐧 <strong>Linux</strong></td>
+<td><a href="#linux">Step 3 → Linux</a> · <a href="#linux--tftpd-hpa-or-our-python-server">Step 4 → Linux</a></td>
 </tr>
 <tr>
-<td><code>tftp-serve.py</code></td>
-<td>a tiny TFTP server, in case you don't want to install one</td>
-</tr>
-<tr>
-<td><code>verify.py</code></td>
-<td>an optional program that shows what is inside the file</td>
+<td>🍎 <strong>macOS</strong></td>
+<td><a href="#macos">Step 3 → macOS</a> · <a href="#macos--the-built-in-server">Step 4 → macOS</a></td>
 </tr>
 </tbody>
 </table>
+<h2 id="read-these-three-rules-first">Read these three rules first</h2>
+<ol>
+<li><strong>Only for <code>Ver: 5.0</code>.</strong> Look at the sticker under the router. If it says 1.0, 2.0, 3.0 or 4.0,
+   stop — this file belongs to a different board and would damage it.</li>
+<li><strong>Never upload a file called <code>sysupgrade.bin</code> to the TP-Link web page.</strong> That is the mistake that
+   actually breaks these routers. This guide uses TFTP, not the upgrade box.</li>
+<li><strong>Do not cut the power</strong> while the lights are blinking fast. Two minutes of patience.</li>
+</ol>
 <blockquote>
-<p><strong>Read this first.</strong> Flashing firmware can brick a router. This method is the safest one that
-exists for this model — the vendor bootloader stays in place and can always try again — but you
-still have to follow it. Do not unplug the router while it is receiving the file.</p>
+<p>[!WARNING]
+Flashing firmware always carries some risk. The method below is the safest one that exists for
+this model — the vendor bootloader is never erased and can always try again — but it only works
+if you follow it.</p>
 </blockquote>
-<h2>Step 1 — Check the router is really a v5</h2>
-<p>Turn the router upside down. On the label, find the line that says <strong>Model</strong> and <strong>Ver:</strong></p>
-<pre><code>Model: Archer C20          Ver: 5.0
+<h2 id="contents">Contents</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#step-1--check-the-label-under-the-router">Step 1</a></td>
+<td>Check the label under the router</td>
+</tr>
+<tr>
+<td><a href="#step-2--download-the-file-and-check-it">Step 2</a></td>
+<td>Download the file and check it</td>
+</tr>
+<tr>
+<td><a href="#step-3--give-your-laptop-the-address-192168066">Step 3</a></td>
+<td>Give your laptop the address <code>192.168.0.66</code></td>
+</tr>
+<tr>
+<td><a href="#step-4--start-a-tftp-server">Step 4</a></td>
+<td>Start a TFTP server (Tftpd64 on Windows)</td>
+</tr>
+<tr>
+<td><a href="#step-5--the-reset-dance">Step 5</a></td>
+<td>The reset dance</td>
+</tr>
+<tr>
+<td><a href="#step-6--get-into-openwrt">Step 6</a></td>
+<td>Get into OpenWrt</td>
+</tr>
+<tr>
+<td><a href="#something-went-wrong">Something went wrong</a></td>
+<td>Troubleshooting</td>
+</tr>
+<tr>
+<td><a href="#going-back-to-tp-links-firmware-optional">Going back to TP-Link</a></td>
+<td>Going back to TP-Link's firmware</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-you-need-on-the-desk">What you need on the desk</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧭 <strong>The router</strong></td>
+<td>Archer C20 with <code>Ver: 5.0</code> on the label. US and EU builds both work.</td>
+</tr>
+<tr>
+<td>🔌 <strong>One Ethernet cable</strong></td>
+<td>The one from the box is fine. It goes in a <strong>yellow LAN</strong> port, never the blue WAN.</td>
+</tr>
+<tr>
+<td>💻 <strong>A laptop</strong></td>
+<td>Windows, macOS or Linux, with a real Ethernet port (not only Wi-Fi).</td>
+</tr>
+<tr>
+<td>⏱ <strong>20 minutes</strong></td>
+<td>And a power socket you will not kick.</td>
+</tr>
+</tbody>
+</table>
+<p>Everything else — the file, the checksums, a TFTP server, a checker — is in this repository.</p>
+<h2 id="step-1--check-the-label-under-the-router">Step 1 — Check the label under the router</h2>
+<p>Turn the router upside down. On the sticker, find the line that says <strong>Model</strong> and <strong>Ver:</strong></p>
+<pre><code>Model: Archer C20        Ver: 5.0
 </code></pre>
 <ul>
-<li><code>Ver: 5.0</code> → you are in the right place.</li>
-<li><code>Ver: 1.0</code>, <code>2.0</code>, <code>3.0</code>, <code>4.0</code> → <strong>stop</strong>. This file is only for v5, and using it on another
-  version can make the router unrecoverable.</li>
-<li><code>Ver: 5.0</code> from the US or the EU shop both work with this file.</li>
+<li><code>Ver: 5.0</code> → good, continue.</li>
+<li>Anything else → <strong>stop here.</strong> This file is only for v5.</li>
 </ul>
-<p>You also need, on the desk:</p>
+<h2 id="step-2--download-the-file-and-check-it">Step 2 — Download the file and check it</h2>
 <ol>
-<li>One <strong>Ethernet cable</strong> (the one that came in the box is fine).</li>
-<li>A laptop or PC with a <strong>wired Ethernet port</strong> running Windows, macOS or Linux.</li>
-<li>About <strong>20 minutes</strong> and a power socket you won't kick.</li>
+<li>Download <strong><a href="tp_recovery.bin"><code>tp_recovery.bin</code></a></strong> from this repository.</li>
+<li>Compare its fingerprint with the one in <strong><a href="checksums.txt"><code>checksums.txt</code></a></strong>. Compare <strong>every
+   character</strong> — this is how you know the download did not break.</li>
 </ol>
-<h2>Step 2 — Download the file and check it</h2>
-<ol>
-<li>Download <code>tp_recovery.bin</code> from this repository.</li>
-<li>Open <code>checksums.txt</code> and compare the fingerprints. Compare <strong>every character</strong>.</li>
-</ol>
-<p><strong>On Windows</strong> (Command Prompt, in the folder you downloaded to):</p>
-<pre><code class="language-bat">certutil -hashfile tp_recovery.bin MD5
+<p>Open a terminal first, if you have never opened one:</p>
+<table>
+<thead>
+<tr>
+<th>System</th>
+<th>How to open a terminal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Press <code>Win + R</code>, type <code>cmd</code>, press Enter.</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td><code>Ctrl + Alt + T</code> on most desktops.</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td>Press <code>Cmd + Space</code>, type <code>Terminal</code>, press Enter.</td>
+</tr>
+</tbody>
+</table>
+<p>Then, in the folder where you saved the file:</p>
+<pre><code class="language-bat">:: Windows — in the folder, e.g. C:\Users\you\Downloads
+certutil -hashfile tp_recovery.bin MD5
 </code></pre>
-<p><strong>On macOS:</strong></p>
-<pre><code class="language-bash">md5 tp_recovery.bin
+<pre><code class="language-bash"># Linux
+md5sum tp_recovery.bin
+
+# macOS
+md5 tp_recovery.bin
 </code></pre>
-<p><strong>On Linux:</strong></p>
-<pre><code class="language-bash">md5sum tp_recovery.bin
-</code></pre>
-<p>You must get exactly:</p>
+<p>You must see exactly:</p>
 <pre><code>399e7e56b4edd3ea467a90462f7b32d0
 </code></pre>
-<p>If it does not match, the download broke. Download it again — do not flash a file that fails this.</p>
-<h2>Step 3 — Give your laptop the address 192.168.0.66</h2>
-<p>The router, when it wakes up in recovery mode, will look for a server at exactly <strong>192.168.0.66</strong>.
-That server is your laptop, so the laptop needs that address for a few minutes.</p>
-<p><strong>Windows 10 / 11</strong></p>
+<blockquote>
+<p>[!CAUTION]
+If the numbers differ even slightly, the download is corrupt. Delete it and download again. Do not
+flash a file that fails this check.</p>
+</blockquote>
+<h2 id="step-3--give-your-laptop-the-address-192168066">Step 3 — Give your laptop the address <code>192.168.0.66</code></h2>
+<p>The router, when it wakes up in recovery mode, looks for a server at exactly <strong><code>192.168.0.66</code></strong>.
+That server is your laptop, so for a few minutes your laptop has to <em>be</em> that address. This is
+called a static IP address, and it is a five-click job.</p>
+<h3 id="windows-10--11">Windows 10 / 11</h3>
 <ol>
-<li>Press <code>Win + R</code>, type <code>ncpa.cpl</code>, press Enter. (Or: Settings → Network → Change adapter options.)</li>
-<li>Right-click your <strong>Ethernet</strong> adapter → <strong>Properties</strong>.</li>
-<li>Select <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> → <strong>Properties</strong>.</li>
-<li>Choose <strong>Use the following IP address</strong> and fill in:
+<li>Press <code>Win + R</code>, type <code>ncpa.cpl</code>, press Enter. A window with your network adapters opens.</li>
+<li>Right-click the one called <strong>Ethernet</strong> (the cable one — not Wi-Fi) → <strong>Properties</strong>.</li>
+<li>In the list, click <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> → <strong>Properties</strong>.</li>
+<li>Choose <strong>Use the following IP address</strong> and type:
    * IP address: <code>192.168.0.66</code>
-   * Subnet mask: <code>255.255.255.0</code>
+   * Subnet mask: <code>255.255.255.0</code> (it fills in by itself)
    * Default gateway: <em>leave empty</em>
-   * DNS: <em>leave empty</em></li>
-<li>OK, OK, Close.</li>
+   * Preferred DNS server: <em>leave empty</em></li>
+<li><strong>OK</strong> → <strong>OK</strong> → <strong>Close</strong>.</li>
 </ol>
-<p><strong>macOS</strong></p>
-<ol>
-<li>System Settings → Network → your <strong>Ethernet</strong> service → <strong>Details…</strong></li>
-<li><strong>TCP/IP</strong> → Configure IPv4: <strong>Manually</strong></li>
-<li>IP address <code>192.168.0.66</code>, Subnet mask <code>255.255.255.0</code>, Router empty → <strong>OK</strong>.</li>
-</ol>
-<p><strong>Linux</strong> (adjust <code>eth0</code> to your interface name):</p>
+<blockquote>
+<p>[!NOTE]
+While this is set, that laptop has no internet over the cable. That is normal and lasts only until
+Step 6. Your Wi-Fi still works for everything else.</p>
+</blockquote>
+<h3 id="linux">Linux</h3>
+<p>Find your interface name first (<code>ip link</code>), then — assuming it is <code>eth0</code>:</p>
 <pre><code class="language-bash">sudo ip addr add 192.168.0.66/24 dev eth0
 sudo ip link set eth0 up
+ip addr show eth0 | grep 192.168.0.66     # should print the address back
 </code></pre>
-<p>You can undo this after flashing (Windows: switch back to <em>Obtain an IP address automatically</em>;
-Linux: <code>sudo ip addr del 192.168.0.66/24 dev eth0</code>).</p>
-<h2>Step 4 — Start a TFTP server on your laptop</h2>
-<p>A TFTP server is just a program that hands one file to whoever asks. Put <code>tp_recovery.bin</code> in its
-folder and start it.</p>
-<h3>Easiest, with nothing to install (Windows, macOS, Linux)</h3>
-<p>You need Python 3, which is already on macOS and Linux, and free from
-<a href="https://www.python.org/downloads/">python.org</a> on Windows. Open a terminal <strong>in the folder that
-holds <code>tp_recovery.bin</code></strong> and run our server:</p>
-<pre><code class="language-bash"># Linux and macOS
-sudo python3 tftp-serve.py
-
-# Windows (open Command Prompt as Administrator in that folder)
-python tftp-serve.py
+<p>If your desktop uses NetworkManager, the same thing in two commands:</p>
+<pre><code class="language-bash">nmcli con mod &quot;Wired connection 1&quot; \
+    ipv4.method manual ipv4.addresses 192.168.0.66/24 ipv4.gateway &quot;&quot;
+nmcli con up &quot;Wired connection 1&quot;
 </code></pre>
-<p>It prints <code>TFTP server on 0.0.0.0:69</code> and then a line every time a router asks for the file.</p>
-<h3>Or with a normal program</h3>
-<ul>
-<li><strong>Windows:</strong> install <a href="https://pjo2.github.io/tftpd64/">Tftpd64</a> (or SolarWinds TFTP Server),
-  set its <em>Base Directory</em> to the folder holding <code>tp_recovery.bin</code>, and start the service.
-  Tftpd64 binds all interfaces, which is fine — the router will ask for 192.168.0.66 itself.</li>
-<li><strong>Linux:</strong> <code>sudo apt install tftpd-hpa</code>, then set <code>TFTP_DIRECTORY="/path/to/this/folder"</code> in
-  <code>/etc/default/tftpd-hpa</code> and <code>sudo systemctl restart tftpd-hpa</code>.</li>
-<li><strong>macOS:</strong> the built-in server works: edit <code>/etc/inetd.conf</code>, uncomment the <code>tftp</code> line so the
-  directory points at your folder, then <code>sudo launchctl load -w /System/Library/LaunchDaemons/tftp.plist</code>.</li>
-</ul>
-<blockquote>
-<p><strong>Firewall:</strong> if Windows Defender or Little Snitch asks whether to allow incoming connections,
-<strong>allow</strong> it. A blocked UDP port 69 is the single most common reason this fails.
-Use a <em>Private</em> network, not a <em>Public</em> one — Windows blocks more on Public.</p>
-</blockquote>
-<p>Leave the server running. Do not close that window.</p>
-<h2>Step 5 — The reset dance</h2>
+<h3 id="macos">macOS</h3>
 <ol>
-<li><strong>Unplug the router's power.</strong> Everything off.</li>
-<li>Plug the Ethernet cable from a <strong>LAN</strong> port on the router (any of the yellow ones — <strong>not</strong> the
-   blue WAN port) into your laptop.</li>
-<li>Find a pen or a paperclip. Press and <strong>hold</strong> the <strong>RESET</strong> hole on the back.</li>
-<li><strong>While still holding</strong>, plug the power back in.</li>
-<li>Keep holding for about 7 seconds. Watch the lights and, more importantly, your TFTP window.</li>
-<li>When the TFTP window prints a request for <code>tp_recovery.bin</code>, <strong>let go of RESET</strong>.</li>
+<li>System Settings → Network → your <strong>Ethernet</strong> service → <strong>Details…</strong></li>
+<li><strong>TCP/IP</strong> → <em>Configure IPv4</em>: <strong>Manually</strong></li>
+<li>IP address <code>192.168.0.66</code>, Subnet mask <code>255.255.255.0</code>, Router empty → <strong>OK</strong>.</li>
 </ol>
-<p>The lights blink fast while the router is receiving and writing. The transfer takes a few seconds
-to a minute, then the router reboots by itself.</p>
-<p><strong>Do not touch the power during this part.</strong> Give it 2 minutes even if nothing seems to happen.</p>
-<h3>What you should see, in order</h3>
-<pre><code>[15:55:57] RRQ from 192.168.0.2:1024  'tp_recovery.bin'  opts=none
+<h2 id="step-4--start-a-tftp-server">Step 4 — Start a TFTP server</h2>
+<p>A TFTP server is a small program that hands one file to whoever asks for it. The router will ask;
+your laptop must answer. Pick your system.</p>
+<h3 id="windows--tftpd64-the-easy-way">Windows — Tftpd64, the easy way</h3>
+<p>This is what most people use. It is a small program with a window, no typing needed.</p>
+<ol>
+<li><strong>Download the installer</strong> (latest release, v4.74):
+   <strong><a href="https://github.com/PJO2/tftpd64/releases/download/v4.74/--Recommended--Tftpd64_Installer_v4.74.exe">Tftpd64 installer <code>--Recommended--Tftpd64_Installer_v4.74.exe</code></a></strong>
+   · all releases: <a href="https://github.com/PJO2/tftpd64/releases/latest">https://github.com/PJO2/tftpd64/releases/latest</a></li>
+</ol>
+<p>Don't want to install anything? There is a
+   <strong><a href="https://github.com/PJO2/tftpd64/releases/download/v4.74/tftpd64_portable_v4.74.zip">portable zip</a></strong> —
+   unzip it anywhere and run <code>tftpd64.exe</code> from the folder.</p>
+<ol start="2">
+<li>
+<p><strong>Run it as administrator.</strong> Windows will ask; click <strong>Yes</strong>. A server on port 69 needs that
+   permission, so it will not work without it.</p>
+</li>
+<li>
+<p>If the Windows firewall asks <em>"Allow Tftpd64 to communicate on these networks"</em>, tick
+   <strong>Private networks</strong> and click <strong>Allow access</strong>.</p>
+</li>
+<li>
+<p>In the Tftpd64 window, set two things:
+   * <strong>Current Directory</strong> → click <strong>Browse…</strong> → choose the folder that contains
+     <code>tp_recovery.bin</code>. The file name must show up in the list below.
+   * <strong>Server Interfaces</strong> → open the dropdown and pick the adapter that shows <strong><code>192.168.0.66</code></strong>
+     (usually called <em>Ethernet</em>). If you leave it on Wi-Fi, the router will never reach it.</p>
+</li>
+<li>
+<p>Leave the window open on the <strong>Tftp Server</strong> tab. The <strong>Log Viewer</strong> at the bottom is where you
+   will see the router asking for the file:</p>
+</li>
+</ol>
+<p><code>Rcvd RRQ for /tp_recovery.bin from 192.168.0.2:1024</code></p>
+<p>That line — request received, from the router — is the whole point of this step. Nothing else in
+   Tftpd64 needs touching.</p>
+<blockquote>
+<p>[!TIP]
+If the Log Viewer stays empty when the router asks, the two things to check are always the same:
+the <strong>Server Interfaces</strong> dropdown pointing at <code>192.168.0.66</code>, and the firewall.</p>
+</blockquote>
+<h3 id="linux--tftpd-hpa-or-our-python-server">Linux — tftpd-hpa or our python server</h3>
+<p>Either works. <code>tftpd-hpa</code> is the classic one:</p>
+<pre><code class="language-bash">sudo apt install tftpd-hpa                       # Debian, Ubuntu, Mint
+sudo sed -i 's|^TFTP_DIRECTORY=.*|TFTP_DIRECTORY=&quot;'&quot;$PWD&quot;'&quot;|' /etc/default/tftpd-hpa
+sudo systemctl restart tftpd-hpa
+sudo systemctl status tftpd-hpa --no-pager       # should say: active (running)
+</code></pre>
+<p>The server now serves the folder you ran that in. Its log is the place to watch:</p>
+<pre><code class="language-bash">journalctl -u tftpd-hpa -f
+</code></pre>
+<p>Or use the dependency-free server in this repository, which prints every request as it happens:</p>
+<pre><code class="language-bash">sudo python3 tftp-serve.py
+</code></pre>
+<pre><code class="language-text">[15:55:57] RRQ from 192.168.0.2:1024  'tp_recovery.bin'  opts=none
 [15:55:57]   -&gt; serving 6029627 bytes, blksize=512
 [15:56:04]   -&gt; transfer complete (6029627 bytes)
 </code></pre>
-<p><em>(The numbers in brackets are just the time of day; the words matter.)</em></p>
-<p>The router's address <code>192.168.0.2</code> in that first line is the proof you are talking to the right
-device. If your server never prints anything, go to Troubleshooting.</p>
-<h2>Step 6 — Connect to OpenWrt</h2>
-<ol>
-<li>Put your laptop's network settings back to automatic (DHCP).</li>
-<li>Unplug and replug the Ethernet cable, or unplug it from the laptop and plug it back in, so your
-   laptop asks for a fresh address.</li>
-<li>Open <code>http://192.168.1.1</code> in a browser.</li>
-</ol>
-<p>The first screen is LuCI, OpenWrt's web interface. <strong>Log in as <code>root</code> and leave the password
-empty</strong>, then set a password immediately (<strong>System → Administration</strong>).</p>
-<p>Then, on the same page or over SSH:</p>
-<pre><code class="language-bash">ssh root@192.168.1.1
-passwd
+<blockquote>
+<p>[!IMPORTANT]
+On both systems the file must sit in the server's folder with exactly the name
+<code>tp_recovery.bin</code> — no <code>(1)</code>, no <code>.bin.bin</code>, no capital letters. And the firewall must allow
+<strong>UDP port 69</strong> from your local network.</p>
+</blockquote>
+<h3 id="macos--the-built-in-server">macOS — the built-in server</h3>
+<pre><code class="language-bash">sudo launchctl load -w /System/Library/LaunchDaemons/tftp.plist
 </code></pre>
-<p>Wi-Fi is switched off by default. Turn it on in <strong>Network → Wireless</strong> and set your country, so
-the 5 GHz radio gets the right channels.</p>
-<p>That's it — you are running OpenWrt 24.10.8 on a router that cost about €20.</p>
-<h2>Troubleshooting</h2>
+<p>Point it at your folder by editing <code>/etc/inetd.conf</code> (uncomment the <code>tftp</code> line and set the directory
+to the folder holding <code>tp_recovery.bin</code>), then watch <code>log stream --predicate 'process == "tftpd"'</code>.</p>
+<h2 id="step-5--the-reset-dance">Step 5 — The reset dance</h2>
+<p>Same on every system.</p>
+<ol>
+<li><strong>Unplug the router's power.</strong> Everything off.</li>
+<li>Plug the Ethernet cable from a <strong>yellow LAN</strong> port on the router to your laptop.</li>
+<li>Find a pen or a paperclip. Press and <strong>hold</strong> the <strong>RESET</strong> hole on the back.</li>
+<li><strong>While still holding</strong>, plug the power back in.</li>
+<li>Keep holding for about 7 seconds, and watch your TFTP window.</li>
+<li>When it prints a request for <code>tp_recovery.bin</code>, <strong>let go of RESET</strong>.</li>
+</ol>
+<p>The lights blink fast while the router receives and writes. The transfer takes a few seconds to a
+minute, then the router reboots on its own.</p>
+<h3 id="what-you-should-see">What you should see</h3>
+<pre><code>Rcvd RRQ for /tp_recovery.bin from 192.168.0.2:1024     ← Tftpd64 on Windows
+</code></pre>
+<pre><code>[15:55:57] RRQ from 192.168.0.2:1024 'tp_recovery.bin'  ← tftp-serve.py on Linux
+[15:55:57]   -&gt; serving 6029627 bytes, blksize=512
+[15:56:04]   -&gt; transfer complete (6029627 bytes)
+</code></pre>
+<p><code>192.168.0.2</code> is the router talking to you. If nothing appears, jump to
+<a href="#something-went-wrong">Something went wrong</a>.</p>
+<blockquote>
+<p>[!WARNING]
+Do not touch the power from the request until the reboot, even if nothing appears to happen for a
+minute.</p>
+</blockquote>
+<h2 id="step-6--get-into-openwrt">Step 6 — Get into OpenWrt</h2>
+<ol>
+<li>Put your laptop back on automatic network settings: on Windows the same <code>ncpa.cpl</code> window →
+   <strong>Obtain an IP address automatically</strong>; on Linux <code>sudo nmcli con mod "Wired connection 1"
+   ipv4.method auto &amp;&amp; sudo nmcli con up "Wired connection 1"</code>, or undo with
+   <code>sudo ip addr del 192.168.0.66/24 dev eth0</code>; on macOS back to <em>Using DHCP</em>.</li>
+<li>Unplug and replug the Ethernet cable so the laptop asks for a fresh address.</li>
+<li>Open <strong><code>http://192.168.1.1</code></strong> in a browser.</li>
+</ol>
+<p>Log in as <strong><code>root</code></strong> with the password <strong>empty</strong>, then immediately set a password in
+<strong>System → Administration</strong>. Wi-Fi is off by default — turn it on in <strong>Network → Wireless</strong> and set
+your country.</p>
+<blockquote>
+<p>[!NOTE]
+The router's address changes from <code>192.168.0.1</code> (stock) to <code>192.168.1.1</code> (OpenWrt). That is
+expected. If nothing answers at <code>192.168.1.1</code>, wait 60 seconds and try again.</p>
+</blockquote>
+<p><strong>On Windows, remember to close Tftpd64</strong> (right-click its tray icon → Exit) and to switch the
+adapter back to DHCP, or that machine will keep sitting on <code>192.168.0.66</code>.</p>
+<h2 id="something-went-wrong">Something went wrong</h2>
 <table>
 <thead>
 <tr>
@@ -217,71 +399,448 @@ the 5 GHz radio gets the right channels.</p>
 </thead>
 <tbody>
 <tr>
-<td>The TFTP window stays silent</td>
+<td>The TFTP log stays silent</td>
 <td>The router never reached your laptop</td>
-<td>Check the cable is in a <strong>LAN</strong> port, your IP really is 192.168.0.66, and the firewall allows UDP 69. Retry from Step 5.</td>
+<td>Cable in a <strong>LAN</strong> port? Your IP really <code>192.168.0.66</code>? On Windows: <strong>Server Interfaces</strong> set to the Ethernet adapter, and the firewall allowing UDP 69? Then repeat Step 5.</td>
 </tr>
 <tr>
-<td><code>File not found</code> in the TFTP log</td>
-<td>The server is running, but not in the folder with the file</td>
-<td>Move <code>tp_recovery.bin</code> into the server's root folder and restart the server. Check the name is exactly <code>tp_recovery.bin</code>, no <code>(1)</code> and no <code>.bin.bin</code>.</td>
+<td><code>File not found</code> in the log</td>
+<td>The server runs, but not in the right folder</td>
+<td>Move <code>tp_recovery.bin</code> into the server's folder, restart the server, check the exact name.</td>
 </tr>
 <tr>
-<td>The transfer finishes but the router keeps blinking</td>
+<td>Transfer finishes, router keeps blinking</td>
 <td>The write did not take</td>
-<td>Press RESET and power-cycle again and repeat Step 5. The stock bootloader is still there and will accept the file again. This is normal on the first try.</td>
+<td>Power-cycle and repeat Step 5. The vendor bootloader is intact and will accept the file again. This is normal on a first attempt.</td>
 </tr>
 <tr>
 <td><code>http://192.168.0.1</code> answers</td>
 <td>You are in TP-Link <strong>web</strong> recovery, not TFTP</td>
-<td>That mode wants a different file (<code>boot.bin</code>, built by the recipe in the repo README). Either use it, or stay on the TFTP method.</td>
+<td>That mode wants a different file (<code>boot.bin</code>, built with the recipe in the <a href="README.md">README</a>). Do not give it this image.</td>
 </tr>
 <tr>
 <td><code>http://192.168.1.1</code> does not answer</td>
-<td>OpenWrt is still booting, or DHCP failed</td>
-<td>Wait 60 s. Then set a static <code>192.168.1.10 / 255.255.255.0</code> on the laptop if DHCP is unavailable.</td>
+<td>Still booting, or DHCP failed</td>
+<td>Wait 60 s. Then set <code>192.168.1.10 / 255.255.255.0</code> on the laptop by hand.</td>
 </tr>
 <tr>
-<td>Everything is dead, no lights at all</td>
-<td>Something else went wrong</td>
-<td>Last resort is the serial console (header <code>J1</code> inside the case, 115200 8n1). Do not throw the router away before trying that.</td>
+<td>No lights at all, ever</td>
+<td>Something else is wrong</td>
+<td>Last resort: the serial header <code>J1</code> inside the case, 115200 8n1. Do not bin the router before trying it.</td>
+</tr>
+<tr>
+<td><strong>Windows:</strong> Tftpd64 starts, then quits instantly</td>
+<td>It was not allowed to bind port 69</td>
+<td>Close it and run it again <strong>as administrator</strong> (right-click → <em>Run as administrator</em>).</td>
+</tr>
+<tr>
+<td><strong>Windows:</strong> the log shows a different IP, not <code>192.168.0.2</code></td>
+<td>Something else on the network answered</td>
+<td>Unplug other devices from that switch, or connect the router straight to the laptop.</td>
 </tr>
 </tbody>
 </table>
-<h3>The one mistake that bricks these routers</h3>
-<p>Uploading an <strong>OpenWrt <code>sysupgrade.bin</code></strong> to the <strong>stock TP-Link web interface</strong>. That interface
-expects an image with the vendor bootloader inside it, quietly accepts almost anything, and leaves
-the router half-written. It is the reason most "bricked C20 v5" threads exist. Use the TFTP method
-in this guide, or the <code>boot.bin</code> recipe in the README — never a bare sysupgrade file from the stock
-UI.</p>
-<h2>Going back to TP-Link's firmware (optional)</h2>
-<p>You do not need to. If you want to: download the stock <code>Archer C20(US)_V5</code> firmware from TP-Link,
-build the <code>boot.bin</code> described in the repository README, and flash it with the TFTP method above or
-through TP-Link web recovery at <code>192.168.0.1</code>. Keep <code>tp_recovery.bin</code> on your disk either way — it is
-the way back into OpenWrt.</p>
-<h2>Honest fine print</h2>
+<h3 id="the-one-mistake-that-breaks-these-boards">The one mistake that breaks these boards</h3>
+<p>Uploading an OpenWrt <strong><code>sysupgrade.bin</code></strong> into the <strong>stock TP-Link web interface</strong>. That page expects
+an image with the vendor bootloader inside it, accepts almost anything, writes half of it, and
+stops. It is the reason most "bricked C20 v5" threads exist.</p>
+<blockquote>
+<p>[!CAUTION]
+TFTP, not the upgrade box. Never a bare sysupgrade file in the stock web UI.</p>
+</blockquote>
+<h2 id="going-back-to-tp-links-firmware-optional">Going back to TP-Link's firmware (optional)</h2>
+<p>You do not have to. If you want to: download the stock <code>Archer C20(US)_V5</code> firmware from TP-Link,
+build the <code>boot.bin</code> described in the <a href="README.md">README</a>, and flash it with the same TFTP method or
+through TP-Link web recovery at <code>192.168.0.1</code>.</p>
+<p>Keep <code>tp_recovery.bin</code> on your disk either way. It is the way back into OpenWrt.</p>
+<h2 id="honest-fine-print">Honest fine print</h2>
 <ul>
-<li>This image was assembled from the official OpenWrt <code>24.10.8</code> sysupgrade image and the stock
+<li>This image was assembled from the official OpenWrt <code>24.10.8</code> sysupgrade image and stock
   bootloader dumps, and its structure was verified byte by byte (<code>verify.py</code>). <strong>It has not been
   booted on physical hardware by its maintainer.</strong> The recipe is the one documented in
-  <a href="https://github.com/openwrt/openwrt/pull/2623"><code>openwrt/openwrt</code> PR #2623</a> and used by other
-  C20 v5 owners.</li>
-<li>The image only touches the <code>factory-uboot</code>, <code>boot</code> and <code>firmware</code> flash regions. Your MAC address
-  and radio calibration (<code>rom</code>, <code>romfile</code>, <code>radio</code>, <code>config</code>) are left alone.</li>
-<li>Not affiliated with TP-Link or the OpenWrt project. TP-Link and Archer are trademarks of their
-  owners; OpenWrt is a separate open-source project.</li>
+  <a href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt PR #2623</a> and used by other C20 v5
+  owners.</li>
+<li>It only touches the <code>factory-uboot</code>, <code>boot</code> and <code>firmware</code> flash regions. Your MAC address and
+  radio calibration (<code>config</code>, <code>rom</code>, <code>romfile</code>, <code>radio</code>) are left alone.</li>
+<li>Not affiliated with TP-Link or the OpenWrt project, or with Tftpd64. TP-Link and Archer are
+  trademarks of their owners; OpenWrt is a separate open-source project.</li>
+</ul>
+      </article>
+      <article class="doc" lang="bn" data-lang="bn" hidden>
+<blockquote>
+<p>[!TIP]
+<strong>এক মিনিটের সংক্ষিপ্ত রূপ।</strong> <code>tp_recovery.bin</code> ডাউনলোড করুন → ল্যাপটপকে <code>192.168.0.66</code>
+অ্যাড্রেস দিন → ফাইলটি TFTP সার্ভারের ফোল্ডারে রেখে সার্ভার চালু করুন → <strong>RESET</strong> চেপে ধরে
+রাউটারে পাওয়ার দিন → রাউটার নিজেই ফাইলটি নিয়ে OpenWrt ইনস্টল করে নেবে।</p>
+<p>এর মধ্যে কোনো শব্দ নতুন মনে হলে চিন্তা নেই — নিচে সবকিছু একেবারে শূন্য থেকে, ধাপে ধাপে
+ব্যাখ্যা করা আছে।</p>
+</blockquote>
+<p>টার্মিনাল কী, TFTP কী, চেকসাম কী — এগুলো আগে থেকে জানার দরকার নেই। দরকার শুধু একটি রাউটার,
+একটি কেবল, একটি ল্যাপটপ আর মোটামুটি বিশ মিনিট সময়।</p>
+<p><strong>এই গাইডটি Windows এবং Linux — দুটোর জন্যই লেখা।</strong> যে ধাপগুলোতে দুটোর মধ্যে পার্থক্য আছে, সেখানে
+দুটোই দেওয়া আছে, Windows আগে:</p>
+<table>
+<thead>
+<tr>
+<th>আপনার কম্পিউটার</th>
+<th>কোথায় দেখবেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🪟 <strong>Windows 10 / 11</strong> (বেশিরভাগ মানুষ)</td>
+<td>ধাপ ৩ → Windows · ধাপ ৪ → Windows (Tftpd64)</td>
+</tr>
+<tr>
+<td>🐧 <strong>Linux</strong></td>
+<td>ধাপ ৩ → Linux · ধাপ ৪ → Linux (tftpd-hpa বা Python সার্ভার)</td>
+</tr>
+<tr>
+<td>🍎 <strong>macOS</strong></td>
+<td>ধাপ ৩ → macOS · ধাপ ৪ → macOS (বিল্ট-ইন সার্ভার)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="আগে-এই-তিনটি-নিয়ম-পড়ুন">আগে এই তিনটি নিয়ম পড়ুন</h2>
+<ol>
+<li><strong>শুধুমাত্র <code>Ver: 5.0</code>-এর জন্য।</strong> রাউটারের নিচের স্টিকারে দেখুন। লেখা থাকলে ১.০, ২.০, ৩.০ বা
+   ৪.০ — থামুন। এই ফাইলটি অন্য বোর্ডের, ব্যবহার করলে ক্ষতি হবে।</li>
+<li><strong>TP-Link-এর ওয়েব পেজে <code>sysupgrade.bin</code> নামের ফাইল কখনও আপলোড করবেন না।</strong> এই ভুলটাই
+   আসলে রাউটার নষ্ট করে। এই গাইডে TFTP ব্যবহার করা হয়, আপগ্রেড বক্স নয়।</li>
+<li><strong>পাওয়ার কাটবেন না</strong> যখন লাইটগুলো দ্রুত জ্বলছে-নিভছে। দুই মিনিট ধৈর্য ধরুন।</li>
+</ol>
+<blockquote>
+<p>[!WARNING]
+ফার্মওয়্যার লেখা মানেই কিছুটা ঝুঁকি। নিচের পদ্ধতিটি এই মডেলের জন্য সবচেয়ে নিরাপদ — ভেন্ডরের
+বুটলোডার কখনও মুছে যায় না, তাই আবার চেষ্টা করা যায়। তবে নিয়ম মেনে চললেই এটি কাজ করবে।</p>
+</blockquote>
+<h2 id="যা-যা-লাগবে">যা যা লাগবে</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🧭 <strong>রাউটার</strong></td>
+<td>Archer C20, লেবেলে <code>Ver: 5.0</code> লেখা। US এবং EU — দুটোই চলবে।</td>
+</tr>
+<tr>
+<td>🔌 <strong>একটি ইথারনেট কেবল</strong></td>
+<td>বক্সের কেবলটাই যথেষ্ট। এটি <strong>হলুদ LAN</strong> পোর্টে যাবে, নীল WAN পোর্টে নয়।</td>
+</tr>
+<tr>
+<td>💻 <strong>একটি ল্যাপটপ</strong></td>
+<td>Windows, Linux বা macOS — যেটিতে আসল ইথারনেট পোর্ট আছে (শুধু Wi-Fi নয়)।</td>
+</tr>
+<tr>
+<td>⏱ <strong>২০ মিনিট</strong></td>
+<td>এবং এমন একটি পাওয়ার সকেট যা আপনি হঠাৎ লাথি মারবেন না।</td>
+</tr>
+</tbody>
+</table>
+<p>বাকি সব — ফাইল, চেকসাম, TFTP সার্ভার, যাচাই করার প্রোগ্রাম — এই রিপোজিটরিতেই আছে।</p>
+<h2 id="ধাপ-১--রাউটারের-নিচের-লেবেল-দেখুন">ধাপ ১ — রাউটারের নিচের লেবেল দেখুন</h2>
+<p>রাউটারটি উল্টে দিন। স্টিকারে <strong>Model</strong> আর <strong>Ver:</strong> লেখা লাইনটি খুঁজুন:</p>
+<pre><code>Model: Archer C20        Ver: 5.0
+</code></pre>
+<ul>
+<li><code>Ver: 5.0</code> → ঠিক আছে, এগিয়ে যান।</li>
+<li>অন্য কিছু → <strong>এখানেই থামুন।</strong> এই ফাইল শুধু v5-এর জন্য।</li>
+</ul>
+<h2 id="ধাপ-২--ফাইল-ডাউনলোড-করে-যাচাই-করুন">ধাপ ২ — ফাইল ডাউনলোড করে যাচাই করুন</h2>
+<ol>
+<li>এই রিপোজিটরি থেকে <strong><a href="tp_recovery.bin"><code>tp_recovery.bin</code></a></strong> ডাউনলোড করুন।</li>
+<li><strong><a href="checksums.txt"><code>checksums.txt</code></a></strong>-এ দেওয়া ফিঙ্গারপ্রিন্টের সাথে মিলিয়ে দেখুন। <strong>প্রতিটি
+   অক্ষর</strong> মিলতে হবে — এভাবেই বোঝা যায় ডাউনলোড ঠিকঠাক হয়েছে কি না।</li>
+</ol>
+<p>টার্মিনাল আগে কখনও না খুলে থাকলে এইভাবে খুলুন:</p>
+<table>
+<thead>
+<tr>
+<th>সিস্টেম</th>
+<th>টার্মিনাল খোলার উপায়</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows</strong></td>
+<td><code>Win + R</code> চাপুন, <code>cmd</code> লিখে Enter দিন।</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>বেশিরভাগ ডেস্কটপে <code>Ctrl + Alt + T</code>।</td>
+</tr>
+<tr>
+<td><strong>macOS</strong></td>
+<td><code>Cmd + Space</code> চাপুন, <code>Terminal</code> লিখে Enter দিন।</td>
+</tr>
+</tbody>
+</table>
+<p>তারপর যে ফোল্ডারে ফাইলটি রেখেছেন সেখানে গিয়ে:</p>
+<pre><code class="language-bat">:: Windows — ফোল্ডারে গিয়ে, যেমন C:\Users\you\Downloads
+certutil -hashfile tp_recovery.bin MD5
+</code></pre>
+<pre><code class="language-bash"># Linux
+md5sum tp_recovery.bin
+
+# macOS
+md5 tp_recovery.bin
+</code></pre>
+<p>ঠিক এই সংখ্যাটি আসতে হবে:</p>
+<pre><code>399e7e56b4edd3ea467a90462f7b32d0
+</code></pre>
+<blockquote>
+<p>[!CAUTION]
+সামান্য অমিল হলেও ডাউনলোড নষ্ট। মুছে ফেলে আবার ডাউনলোড করুন। যে ফাইল এই যাচাইয়ে পাস করে না,
+সেটি কখনও ফ্ল্যাশ করবেন না।</p>
+</blockquote>
+<h2 id="ধাপ-৩--ল্যাপটপকে-192168066-অ্যাড্রেস-দিন">ধাপ ৩ — ল্যাপটপকে <code>192.168.0.66</code> অ্যাড্রেস দিন</h2>
+<p>রাউটার যখন রিকভারি মোডে ওঠে, তখন সে ঠিক <strong><code>192.168.0.66</code></strong> অ্যাড্রেসে একটি সার্ভার খোঁজে। সেই
+সার্ভারটি আপনার ল্যাপটপ — তাই কয়েক মিনিটের জন্য ল্যাপটপকে এই অ্যাড্রেসটি দিতে হবে। একে স্ট্যাটিক
+IP অ্যাড্রেস বলে, আর কাজটা পাঁচ ক্লিকের।</p>
+<h3 id="windows-10--11">Windows 10 / 11</h3>
+<ol>
+<li><code>Win + R</code> চাপুন, <code>ncpa.cpl</code> লিখে Enter দিন। নেটওয়ার্ক অ্যাডাপ্টারের উইন্ডো খুলবে।</li>
+<li><strong>Ethernet</strong> (কেবলেরটি, Wi-Fi নয়) নামের অ্যাডাপ্টারে রাইট-ক্লিক → <strong>Properties</strong>।</li>
+<li>তালিকা থেকে <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> ক্লিক করুন → <strong>Properties</strong>।</li>
+<li><strong>Use the following IP address</strong> বেছে নিয়ে লিখুন:
+   * IP address: <code>192.168.0.66</code>
+   * Subnet mask: <code>255.255.255.0</code> (নিজে থেকেই বসে যাবে)
+   * Default gateway: <em>খালি রাখুন</em>
+   * Preferred DNS server: <em>খালি রাখুন</em></li>
+<li><strong>OK</strong> → <strong>OK</strong> → <strong>Close</strong>।</li>
+</ol>
+<blockquote>
+<p>[!NOTE]
+এই সময় ওই কেবল দিয়ে ল্যাপটপে ইন্টারনেট থাকবে না। এটি স্বাভাবিক এবং ধাপ ৬ পর্যন্তই। বাকি সব
+কাজের জন্য আপনার Wi-Fi আগের মতোই চলবে।</p>
+</blockquote>
+<h3 id="linux">Linux</h3>
+<p>আগে ইন্টারফেসের নাম দেখে নিন (<code>ip link</code>), তারপর — ধরুন নাম <code>eth0</code>:</p>
+<pre><code class="language-bash">sudo ip addr add 192.168.0.66/24 dev eth0
+sudo ip link set eth0 up
+ip addr show eth0 | grep 192.168.0.66     # অ্যাড্রেসটি ফিরে দেখা উচিত
+</code></pre>
+<p>ডেস্কটপে NetworkManager থাকলে একই কাজ দুই লাইনে:</p>
+<pre><code class="language-bash">nmcli con mod &quot;Wired connection 1&quot; \
+    ipv4.method manual ipv4.addresses 192.168.0.66/24 ipv4.gateway &quot;&quot;
+nmcli con up &quot;Wired connection 1&quot;
+</code></pre>
+<h3 id="macos">macOS</h3>
+<ol>
+<li>System Settings → Network → আপনার <strong>Ethernet</strong> সার্ভিস → <strong>Details…</strong></li>
+<li><strong>TCP/IP</strong> → <em>Configure IPv4</em>: <strong>Manually</strong></li>
+<li>IP address <code>192.168.0.66</code>, Subnet mask <code>255.255.255.0</code>, Router খালি → <strong>OK</strong>।</li>
+</ol>
+<h2 id="ধাপ-৪--একটি-tftp-সার্ভার-চালু-করুন">ধাপ ৪ — একটি TFTP সার্ভার চালু করুন</h2>
+<p>TFTP সার্ভার হলো ছোট একটি প্রোগ্রাম, যা যে কেউ চাইলে তাকে একটি ফাইল দিয়ে দেয়। রাউটার চাইবে;
+আপনার ল্যাপটপকে উত্তর দিতে হবে। নিজের সিস্টেম বেছে নিন।</p>
+<h3 id="windows--tftpd64-সবচেয়ে-সহজ-উপায়">Windows — Tftpd64, সবচেয়ে সহজ উপায়</h3>
+<p>বেশিরভাগ মানুষ এটাই ব্যবহার করেন। ছোট একটি প্রোগ্রাম, উইন্ডোতে ক্লিক করে কাজ চলে — কিছু টাইপ
+করতে হয় না।</p>
+<ol>
+<li><strong>ইনস্টলার ডাউনলোড করুন</strong> (সর্বশেষ সংস্করণ, v4.74):
+   <strong><a href="https://github.com/PJO2/tftpd64/releases/download/v4.74/--Recommended--Tftpd64_Installer_v4.74.exe">Tftpd64 ইনস্টলার <code>--Recommended--Tftpd64_Installer_v4.74.exe</code></a></strong>
+   · সব রিলিজ: <a href="https://github.com/PJO2/tftpd64/releases/latest">https://github.com/PJO2/tftpd64/releases/latest</a></li>
+</ol>
+<p>ইনস্টল করতে চান না? <strong>আছে
+   <a href="https://github.com/PJO2/tftpd64/releases/download/v4.74/tftpd64_portable_v4.74.zip">পোর্টেবল জিপ</a></strong> —
+   আনজিপ করে ভেতরের <code>tftpd64.exe</code> চালালেই হবে।</p>
+<ol start="2">
+<li>
+<p><strong>Administrator হিসেবে চালান।</strong> Windows অনুমতি চাইলে <strong>Yes</strong> দিন। পোর্ট 69-এ সার্ভার চালাতে
+   এই অনুমতি লাগে, এটি ছাড়া কাজ করবে না।</p>
+</li>
+<li>
+<p>Windows ফায়ারওয়াল যদি <em>"Allow Tftpd64 to communicate on these networks"</em> জিজ্ঞেস করে, তাহলে
+   <strong>Private networks</strong> টিক দিয়ে <strong>Allow access</strong> চাপুন।</p>
+</li>
+<li>
+<p>Tftpd64 উইন্ডোতে দুটি জিনিস ঠিক করুন:
+   * <strong>Current Directory</strong> → <strong>Browse…</strong> ক্লিক করে যে ফোল্ডারে <code>tp_recovery.bin</code> আছে সেটি বেছে
+     নিন। নিচের তালিকায় ফাইলটির নাম দেখা যাবে।
+   * <strong>Server Interfaces</strong> → ড্রপডাউন খুলে যে অ্যাডাপ্টারে <strong><code>192.168.0.66</code></strong> দেখাচ্ছে সেটি বেছে
+     নিন (সাধারণত <em>Ethernet</em>)। Wi-Fi-তে রেখে দিলে রাউটার কখনও পৌঁছাবে না।</p>
+</li>
+<li>
+<p>উইন্ডোটি <strong>Tftp Server</strong> ট্যাবে খোলা রেখে দিন। নিচের <strong>Log Viewer</strong>-এ রাউটার ফাইল চাইলে
+   এই লাইনটি দেখবেন:</p>
+</li>
+</ol>
+<p><code>Rcvd RRQ for /tp_recovery.bin from 192.168.0.2:1024</code></p>
+<p>এই একটি লাইনই — রাউটার থেকে রিকোয়েস্ট এসেছে — এই ধাপের পুরো উদ্দেশ্য। Tftpd64-এ আর কিছু
+   বদলাতে হবে না।</p>
+<blockquote>
+<p>[!TIP]
+রাউটার চাওয়ার পরেও Log Viewer খালি থাকলে দুটি জিনিস দেখুন: <strong>Server Interfaces</strong>-এ
+<code>192.168.0.66</code> আছে কি না, এবং ফায়ারওয়াল অনুমতি দিয়েছে কি না।</p>
+</blockquote>
+<h3 id="linux--tftpd-hpa-অথবা-আমাদের-python-সার্ভার">Linux — tftpd-hpa অথবা আমাদের Python সার্ভার</h3>
+<p>দুটোর যেকোনোটি চলবে। <code>tftpd-hpa</code> হলো প্রচলিতটি:</p>
+<pre><code class="language-bash">sudo apt install tftpd-hpa                       # Debian, Ubuntu, Mint
+sudo sed -i 's|^TFTP_DIRECTORY=.*|TFTP_DIRECTORY=&quot;'&quot;$PWD&quot;'&quot;|' /etc/default/tftpd-hpa
+sudo systemctl restart tftpd-hpa
+sudo systemctl status tftpd-hpa --no-pager       # active (running) দেখানো উচিত
+</code></pre>
+<p>এখন যে ফোল্ডার থেকে কমান্ডটি চালিয়েছেন, সেটিই সার্ভ করা হচ্ছে। লগ দেখুন:</p>
+<pre><code class="language-bash">journalctl -u tftpd-hpa -f
+</code></pre>
+<p>অথবা এই রিপোজিটরির সার্ভারটি ব্যবহার করুন, যা প্রতিটি রিকোয়েস্ট সঙ্গে সঙ্গে দেখায়:</p>
+<pre><code class="language-bash">sudo python3 tftp-serve.py
+</code></pre>
+<pre><code class="language-text">[15:55:57] RRQ from 192.168.0.2:1024  'tp_recovery.bin'  opts=none
+[15:55:57]   -&gt; serving 6029627 bytes, blksize=512
+[15:56:04]   -&gt; transfer complete (6029627 bytes)
+</code></pre>
+<blockquote>
+<p>[!IMPORTANT]
+দুই সিস্টেমেই ফাইলটি সার্ভারের ফোল্ডারে হুবহু <code>tp_recovery.bin</code> নামে থাকতে হবে — <code>(1)</code> নেই,
+<code>.bin.bin</code> নেই, বড় হাতের অক্ষর নেই। আর ফায়ারওয়ালে লোকাল নেটওয়ার্ক থেকে <strong>UDP পোর্ট 69</strong>
+খোলা থাকতে হবে।</p>
+</blockquote>
+<h3 id="macos--বিল্ট-ইন-সার্ভার">macOS — বিল্ট-ইন সার্ভার</h3>
+<pre><code class="language-bash">sudo launchctl load -w /System/Library/LaunchDaemons/tftp.plist
+</code></pre>
+<p><code>/etc/inetd.conf</code>-এ <code>tftp</code> লাইনটি আনকমেন্ট করে ফোল্ডারটি দেখিয়ে দিন, তারপর
+<code>log stream --predicate 'process == "tftpd"'</code> দিয়ে লগ দেখুন।</p>
+<h2 id="ধাপ-৫--রিসেটের-পালা">ধাপ ৫ — রিসেটের পালা</h2>
+<p>সব সিস্টেমে একই।</p>
+<ol>
+<li><strong>রাউটারের পাওয়ার খুলে ফেলুন।</strong> সব বন্ধ।</li>
+<li>রাউটারের <strong>হলুদ LAN</strong> পোর্ট থেকে ল্যাপটপে ইথারনেট কেবল লাগান।</li>
+<li>একটি কলম বা পেপারক্লিপ নিন। পেছনের <strong>RESET</strong> ছিদ্রে চেপে <strong>ধরে রাখুন</strong>।</li>
+<li><strong>ধরা অবস্থাতেই</strong> আবার পাওয়ার লাগান।</li>
+<li>প্রায় ৭ সেকেন্ড ধরে রাখুন, আর TFTP উইন্ডোটির দিকে চোখ রাখুন।</li>
+<li>যখন <code>tp_recovery.bin</code> চাওয়ার লাইনটি দেখবেন, তখন <strong>RESET ছেড়ে দিন</strong>।</li>
+</ol>
+<p>রাউটার ফাইলটি নেওয়া ও লেখার সময় লাইটগুলো দ্রুত জ্বলবে-নিভবে। কয়েক সেকেন্ড থেকে এক মিনিট লাগতে
+পারে, এরপর রাউটার নিজে থেকেই রিবুট হয়।</p>
+<h3 id="যা-দেখা-উচিত">যা দেখা উচিত</h3>
+<pre><code>Rcvd RRQ for /tp_recovery.bin from 192.168.0.2:1024     ← Windows-এ Tftpd64
+</code></pre>
+<pre><code>[15:55:57] RRQ from 192.168.0.2:1024 'tp_recovery.bin'  ← Linux-এ tftp-serve.py
+[15:55:57]   -&gt; serving 6029627 bytes, blksize=512
+[15:56:04]   -&gt; transfer complete (6029627 bytes)
+</code></pre>
+<p><code>192.168.0.2</code> হলো আপনার রাউটার। কিছুই না দেখালে
+<a href="#কিছু-ভুল-হলে">কিছু ভুল হলে</a> অংশে যান।</p>
+<blockquote>
+<p>[!WARNING]
+রিকোয়েস্ট পাওয়ার পর থেকে রিবুট শেষ হওয়া পর্যন্ত পাওয়ার ধরবেন না — এক মিনিট কিছুই ঘটছে বলে মনে
+না হলেও।</p>
+</blockquote>
+<h2 id="ধাপ-৬--openwrt-এ-ঢুকুন">ধাপ ৬ — OpenWrt-এ ঢুকুন</h2>
+<ol>
+<li>ল্যাপটপের নেটওয়ার্ক সেটিংস আবার স্বয়ংক্রিয় (DHCP)-এ ফিরিয়ে দিন: Windows-এ একই <code>ncpa.cpl</code>
+   উইন্ডো → <strong>Obtain an IP address automatically</strong>; Linux-এ
+   <code>sudo nmcli con mod "Wired connection 1" ipv4.method auto &amp;&amp; sudo nmcli con up "Wired connection 1"</code>,
+   অথবা <code>sudo ip addr del 192.168.0.66/24 dev eth0</code>; macOS-এ আবার <em>Using DHCP</em>।</li>
+<li>কেবলটি খুলে আবার লাগান, যাতে ল্যাপটপ নতুন অ্যাড্রেস নেয়।</li>
+<li>ব্রাউজারে <strong><code>http://192.168.1.1</code></strong> খুলুন।</li>
+</ol>
+<p><strong><code>root</code></strong> হিসেবে লগইন করুন, পাসওয়ার্ড <strong>খালি</strong> রাখুন — তারপর সঙ্গে সঙ্গে <strong>System →
+Administration</strong>-এ গিয়ে একটি পাসওয়ার্ড সেট করুন। Wi-Fi শুরুতে বন্ধ থাকে; <strong>Network → Wireless</strong>-এ
+গিয়ে চালু করুন এবং দেশ নির্বাচন করুন।</p>
+<blockquote>
+<p>[!NOTE]
+রাউটারের অ্যাড্রেস স্টকে <code>192.168.0.1</code> থেকে OpenWrt-এ <code>192.168.1.1</code> হয়ে যায়। এটি স্বাভাবিক।
+<code>192.168.1.1</code>-এ কিছু না এলে ৬০ সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।</p>
+</blockquote>
+<p><strong>Windows-এ মনে রাখবেন:</strong> Tftpd64 বন্ধ করুন (ট্রে আইকনে রাইট-ক্লিক → Exit) এবং অ্যাডাপ্টার আবার
+DHCP-তে ফিরিয়ে দিন, নইলে ওই কম্পিউটার <code>192.168.0.66</code>-তেই আটকে থাকবে।</p>
+<h2 id="কিছু-ভুল-হলে">কিছু ভুল হলে</h2>
+<table>
+<thead>
+<tr>
+<th>যা দেখছেন</th>
+<th>এর মানে</th>
+<th>যা করবেন</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TFTP লগে কিছুই আসে না</td>
+<td>রাউটার ল্যাপটপ পর্যন্ত পৌঁছায়নি</td>
+<td>কেবল <strong>LAN</strong> পোর্টে? IP সত্যিই <code>192.168.0.66</code>? Windows-এ <strong>Server Interfaces</strong> Ethernet-এ সেট? ফায়ারওয়াল UDP 69-এ অনুমতি দিয়েছে? তারপর ধাপ ৫ আবার করুন।</td>
+</tr>
+<tr>
+<td>লগে <code>File not found</code></td>
+<td>সার্ভার চলছে, কিন্তু ভুল ফোল্ডারে</td>
+<td><code>tp_recovery.bin</code> সার্ভারের ফোল্ডারে নিন, সার্ভার রিস্টার্ট করুন, নাম হুবহু মিলিয়ে দেখুন।</td>
+</tr>
+<tr>
+<td>ট্রান্সফার শেষ, কিন্তু লাইট জ্বলছে-নিভছে</td>
+<td>লেখা হয়নি</td>
+<td>পাওয়ার বন্ধ করে ধাপ ৫ আবার করুন। ভেন্ডর বুটলোডার অক্ষত আছে, আবার ফাইল নেবে। প্রথম চেষ্টায় এটা স্বাভাবিক।</td>
+</tr>
+<tr>
+<td><code>http://192.168.0.1</code> সাড়া দেয়</td>
+<td>আপনি TP-Link-এর <strong>ওয়েব</strong> রিকভারিতে আছেন, TFTP-তে নন</td>
+<td>ওই মোডে অন্য ফাইল লাগে (<code>boot.bin</code>, <a href="README.md">README</a>-এর রেসিপি দিয়ে বানানো)। এই ইমেজটি ওখানে দেবেন না।</td>
+</tr>
+<tr>
+<td><code>http://192.168.1.1</code> সাড়া দেয় না</td>
+<td>এখনও বুট হচ্ছে, বা DHCP ব্যর্থ</td>
+<td>৬০ সেকেন্ড অপেক্ষা করুন। না হলে ল্যাপটপে হাতে <code>192.168.1.10 / 255.255.255.0</code> দিন।</td>
+</tr>
+<tr>
+<td>কোনো লাইটই জ্বলে না</td>
+<td>অন্য কিছু সমস্যা</td>
+<td>শেষ উপায়: কেসের ভেতরে সিরিয়াল হেডার <code>J1</code>, 115200 8n1। চেষ্টা করার আগে রাউটারটি ফেলে দেবেন না।</td>
+</tr>
+<tr>
+<td><strong>Windows:</strong> Tftpd64 খুলেই বন্ধ হয়ে যায়</td>
+<td>পোর্ট 69-এ বাঁধার অনুমতি পায়নি</td>
+<td>বন্ধ করে আবার <strong>Run as administrator</strong> দিয়ে চালান।</td>
+</tr>
+<tr>
+<td><strong>Windows:</strong> লগে <code>192.168.0.2</code> নয়, অন্য IP দেখায়</td>
+<td>নেটওয়ার্কের অন্য কিছু উত্তর দিচ্ছে</td>
+<td>ওই সুইচ থেকে অন্য ডিভাইস খুলে ফেলুন, বা রাউটারটি সরাসরি ল্যাপটপে লাগান।</td>
+</tr>
+</tbody>
+</table>
+<h3 id="যে-একটি-ভুলে-এই-বোর্ডগুলো-নষ্ট-হয়">যে একটি ভুলে এই বোর্ডগুলো নষ্ট হয়</h3>
+<p>TP-Link-এর <strong>স্টক ওয়েব ইন্টারফেসে</strong> OpenWrt-এর <strong><code>sysupgrade.bin</code></strong> আপলোড করা। ওই পেজ ভেতরে
+ভেন্ডর বুটলোডার থাকা ইমেজ আশা করে, প্রায় যেকোনো কিছু মেনে নেয়, অর্ধেক লিখে থেমে যায়। "bricked
+C20 v5" থ্রেডগুলোর বেশিরভাগের কারণ এটিই।</p>
+<blockquote>
+<p>[!CAUTION]
+TFTP, আপগ্রেড বক্স নয়। স্টক ওয়েব UI-তে কখনও খালি sysupgrade ফাইল দেবেন না।</p>
+</blockquote>
+<h2 id="tp-link-এর-ফার্মওয়্যারে-ফিরে-যাওয়া-ঐচ্ছিক">TP-Link-এর ফার্মওয়্যারে ফিরে যাওয়া (ঐচ্ছিক)</h2>
+<p>যেতে হবে না। তবু চাইলে: TP-Link থেকে স্টক <code>Archer C20(US)_V5</code> ফার্মওয়্যার ডাউনলোড করুন,
+<a href="README.md">README</a>-এ বর্ণিত <code>boot.bin</code> বানান, এবং একই TFTP পদ্ধতিতে বা <code>192.168.0.1</code>-এর TP-Link
+ওয়েব রিকভারি দিয়ে ফ্ল্যাশ করুন।</p>
+<p>যেভাবেই হোক <code>tp_recovery.bin</code> আপনার ডিস্কে রেখে দিন। OpenWrt-এ ফেরার পথ এটি।</p>
+<h2 id="সৎ-ছোট্ট-কথা">সৎ ছোট্ট কথা</h2>
+<ul>
+<li>এই ইমেজটি অফিসিয়াল OpenWrt <code>24.10.8</code> sysupgrade ইমেজ এবং স্টক বুটলোডার ডাম্প থেকে তৈরি, এবং
+  এর গঠন বাইট ধরে ধরে যাচাই করা হয়েছে (<code>verify.py</code>)। <strong>রক্ষক নিজে এটি কোনো আসল রাউটারে চালিয়ে
+  দেখেননি।</strong> রেসিপিটি
+  <a href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt PR #2623</a>-এ বর্ণিত এবং অন্য C20 v5
+  ব্যবহারকারীরা ব্যবহার করেছেন।</li>
+<li>এটি শুধু <code>factory-uboot</code>, <code>boot</code> এবং <code>firmware</code> অংশে লেখে। আপনার MAC অ্যাড্রেস ও রেডিও
+  ক্যালিব্রেশন (<code>config</code>, <code>rom</code>, <code>romfile</code>, <code>radio</code>) অক্ষত থাকে।</li>
+<li>TP-Link, OpenWrt প্রজেক্ট বা Tftpd64-এর সাথে কোনো সম্পর্ক নেই। TP-Link ও Archer তাদের নিজ নিজ
+  মালিকের ট্রেডমার্ক; OpenWrt একটি আলাদা ওপেন সোর্স প্রজেক্ট।</li>
 </ul>
       </article>
       <aside class="doc-aside" aria-label="The file">
         <p class="mono doc-aside-name">tp_recovery.bin</p>
-        <p class="doc-aside-meta">6,029,627 bytes · OpenWrt 24.10.8 · Archer C20 v5</p>
+        <p class="doc-aside-meta">6,029,627 bytes · OpenWrt 24.10.8</p>
         <p class="mono doc-aside-md5">md5 399e7e56b4edd3ea467a90462f7b32d0</p>
-        <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
-        <a class="link-u doc-aside-link" href="index.html#file">Every checksum</a>
+        <a class="btn btn-solid" href="tp_recovery.bin" download><span data-lang="en">Download the image</span><span data-lang="bn" hidden>ফাইল ডাউনলোড করুন</span></a>
+        <a class="link-u doc-aside-link" href="index.html#file"><span data-lang="en">Every checksum</span><span data-lang="bn" hidden>সব চেকসাম</span></a>
+        <p class="doc-aside-raw mono"><a class="link-u" href="GUIDE.md">GUIDE.md</a> · <a class="link-u" href="GUIDE.bn.md">GUIDE.bn.md</a></p>
       </aside>
     </div>
+
     <div class="doc-foot">
-      <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+      <a class="btn btn-solid" href="tp_recovery.bin" download><span data-lang="en">Download the image</span><span data-lang="bn" hidden>ফাইল ডাউনলোড করুন</span></a>
       <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt">Repository</a>
       <a class="link-u" href="index.html">Overview</a>
     </div>
@@ -290,10 +849,14 @@ the way back into OpenWrt.</p>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p>Image built from <a class="link-u" href="https://downloads.openwrt.org/releases/24.10.8/targets/ramips/mt76x8/">OpenWrt 24.10.8</a>
+    <p data-lang="en">Image built from <a class="link-u" href="https://downloads.openwrt.org/releases/24.10.8/targets/ramips/mt76x8/">OpenWrt 24.10.8</a>
       and the stock bootloader, following <a class="link-u" href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt #2623</a>.</p>
-    <p>Not affiliated with TP-Link or the OpenWrt project.</p>
+    <p data-lang="bn" hidden>ইমেজটি তৈরি <a class="link-u" href="https://downloads.openwrt.org/releases/24.10.8/targets/ramips/mt76x8/">OpenWrt 24.10.8</a>
+      ও স্টক বুটলোডার থেকে, <a class="link-u" href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt #2623</a> অনুসরণ করে।</p>
+    <p data-lang="en">Not affiliated with TP-Link or the OpenWrt project.</p>
+    <p data-lang="bn" hidden>TP-Link বা OpenWrt প্রজেক্টের সাথে কোনো সম্পর্ক নেই।</p>
   </div>
 </footer>
+<script type="module" src="assets/site.js"></script>
 </body>
 </html>

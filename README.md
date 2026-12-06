@@ -3,7 +3,13 @@
 A ready-to-serve TFTP recovery image for **one** board: the TP-Link Archer C20 **v5** (US or EU).
 It installs OpenWrt 24.10.8 over TFTP — the method that keeps the vendor bootloader in place.
 
-**Website (guide + download):** https://x-legion.github.io/archer-c20-v5-openwrt/
+**Walkthrough:** [English](GUIDE.md) · [বাংলা](GUIDE.bn.md)<br>
+**Website:** https://x-legion.github.io/archer-c20-v5-openwrt/ — the guide there has an **EN / বাংলা** toggle.
+
+> [!TIP]
+> **New to flashing?** Read [`GUIDE.md`](GUIDE.md) (or [`GUIDE.bn.md`](GUIDE.bn.md)) first. It assumes
+> nothing: how to open a terminal, how to click the static-IP boxes on Windows, macOS and Linux, what
+> the TFTP log should say at each second. Twenty minutes, no prior knowledge.
 
 | | |
 |---|---|
@@ -43,22 +49,42 @@ squashfs 4.0 · 1,354 inodes · bytes_used 3,634,744 == rootfs_len
 
 ## Flash it in six steps
 
-The long version, written for someone who has never used a terminal, is in
-**[GUIDE.md](GUIDE.md)** (and rendered at <https://x-legion.github.io/archer-c20-v5-openwrt/guide.html>).
+The long version — written for someone who has never opened a terminal — is in
+**[GUIDE.md](GUIDE.md)** / **[GUIDE.bn.md](GUIDE.bn.md)**, and rendered with an **EN / বাংলা** toggle at
+<https://x-legion.github.io/archer-c20-v5-openwrt/guide.html>. Windows and Linux are both covered
+step by step; Windows is first because that is what most people are holding.
+
+### 🪟 Windows
+
+1. Set your Ethernet adapter to `192.168.0.66` / `255.255.255.0` (`Win + R` → `ncpa.cpl` → adapter →
+   IPv4 properties).
+2. Install **[Tftpd64 v4.74](https://github.com/PJO2/tftpd64/releases/download/v4.74/--Recommended--Tftpd64_Installer_v4.74.exe)**
+   (all releases: <https://github.com/PJO2/tftpd64/releases/latest>) — or the
+   [portable zip](https://github.com/PJO2/tftpd64/releases/download/v4.74/tftpd64_portable_v4.74.zip).
+   Run it **as administrator**, allow it on **Private** networks.
+3. In Tftpd64: **Current Directory** = this folder, **Server Interfaces** = the adapter showing
+   `192.168.0.66`. Watch the **Log Viewer** for `Rcvd RRQ for /tp_recovery.bin from 192.168.0.2`.
+4. Power the router on with **RESET** held; release when that line appears.
+
+### 🐧 Linux
 
 ```bash
-# 1. laptop gets the recovery address
+# 1. the laptop takes the recovery address
 sudo ip addr add 192.168.0.66/24 dev eth0 && sudo ip link set eth0 up
 
-# 2. serve this folder over TFTP
+# 2. serve this folder over TFTP (tftpd-hpa or this repo's server)
 sudo python3 tftp-serve.py --bind 192.168.0.66
 
 # 3. power the router on with RESET held, release when the log shows the request
-# 4. wait ~90 s, then browse to http://192.168.1.1  (root, no password — set one at once)
 ```
 
-Windows and macOS equivalents are in the guide. The router asks for the file by name, so it must sit
-in the TFTP root as exactly `tp_recovery.bin`.
+### Both
+
+```
+4. wait ~90 s, then browse to http://192.168.1.1   (user root, no password — set one at once)
+```
+
+The router asks for the file by name, so it must sit in the TFTP root as exactly `tp_recovery.bin`.
 
 ## Repository map
 
@@ -69,8 +95,8 @@ in the TFTP root as exactly `tp_recovery.bin`.
 | `checksums.txt` | md5 / sha256 of the image |
 | `verify.py` | re-reads the image layout: header, offsets, squashfs, bootloaders |
 | `tftp-serve.py` | dependency-free read-only TFTP server (needs root for port 69) |
-| `build-guide.py` | builds `guide.html` from `GUIDE.md` |
-| `GUIDE.md` | the beginner's walkthrough, as markdown |
+| `GUIDE.md` / `GUIDE.bn.md` | the beginner's walkthrough (Windows + Linux), in English and Bangla |
+| `build-guide.py` | builds `guide.html` (both languages, EN default) from the two markdown files |
 
 ```bash
 python3 verify.py tp_recovery.bin     # → RESULT: PASS

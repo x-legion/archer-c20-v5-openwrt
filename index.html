@@ -54,6 +54,7 @@
           <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
           <a class="btn btn-line" href="guide.html">Read the beginner's guide</a>
         </div>
+        <p class="hero-alt">বাংলায় পড়তে চান? <a class="link-u" href="guide.html?lang=bn" lang="bn">বাংলা গাইড</a></p>
         <p class="hero-note">OpenWrt 24.10.8 · MT7628NN · 8 MiB flash · built from upstream, checked byte by byte</p>
       </div>
 
@@ -234,7 +235,7 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
         <li><span class="need-k mono">01</span><span class="need-v">The router, label saying <b>v5</b></span><span class="need-n">US and EU builds both work. v1 to v4 do not — this file would wreck them.</span></li>
         <li><span class="need-k mono">02</span><span class="need-v">One Ethernet cable, in a <b>LAN</b> port</span><span class="need-n">Yellow ports, never the blue WAN. The router has no wireless in recovery.</span></li>
         <li><span class="need-k mono">03</span><span class="need-v">A laptop with a wired port</span><span class="need-n">Windows, macOS or Linux. Set the address to 192.168.0.66 for ten minutes.</span></li>
-        <li><span class="need-k mono">04</span><span class="need-v">A TFTP server</span><span class="need-n">Ours, tftpd-hpa, Tftpd64 or SolarWinds. Allow it through the firewall on UDP 69.</span></li>
+        <li><span class="need-k mono">04</span><span class="need-v">A TFTP server</span><span class="need-n">On Windows: <a class="link-u" href="https://github.com/PJO2/tftpd64/releases/latest">Tftpd64</a>, run as administrator. On Linux: tftpd-hpa or our script. Allow it through the firewall on UDP 69.</span></li>
         <li><span class="need-k mono">05</span><span class="need-v">Twenty minutes and a steady plug</span><span class="need-n">No power cuts between the request and the reboot. Nothing else is required.</span></li>
       </ul>
     </div>
@@ -327,7 +328,8 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
       </div>
       <dl class="close-files">
         <div><dt><a class="link-u mono" href="tp_recovery.bin" download>tp_recovery.bin</a></dt><dd>the image · 6.0 MB</dd></div>
-        <div><dt><a class="link-u mono" href="guide.html">guide.html</a></dt><dd>beginner's walkthrough</dd></div>
+        <div><dt><a class="link-u mono" href="guide.html">guide.html</a></dt><dd>beginner's walkthrough · EN / বাংলা</dd></div>
+        <div><dt><a class="link-u mono" href="GUIDE.bn.md">GUIDE.bn.md</a></dt><dd lang="bn">বাংলা গাইড</dd></div>
         <div><dt><a class="link-u mono" href="checksums.txt">checksums.txt</a></dt><dd>md5 and sha256</dd></div>
         <div><dt><a class="link-u mono" href="tftp-serve.py">tftp-serve.py</a></dt><dd>server, no dependencies</dd></div>
         <div><dt><a class="link-u mono" href="verify.py">verify.py</a></dt><dd>reads the layout back out</dd></div>
