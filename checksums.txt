@@ -1,0 +1,4 @@
+# tp_recovery.bin - TP-Link Archer C20 v5 (US), OpenWrt 24.10.8
+md5      399e7e56b4edd3ea467a90462f7b32d0
+sha256   f2c96338d76590d2552ca75e7d23f38bc09149b688f95fcc8fc2e642a887abb4
+size     6029627 bytes

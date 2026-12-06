@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tp_recovery.bin — OpenWrt for the TP-Link Archer C20 v5</title>
+<meta name="description" content="A verified TFTP recovery image that installs OpenWrt 24.10.8 on the TP-Link Archer C20 v5. 6,029,627 bytes, checksums and flash map included, plus a beginner's flashing guide.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="tech">
+<meta name="theme-color" content="#eeeeeb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tp_recovery.bin — OpenWrt for the TP-Link Archer C20 v5">
+<meta property="og:description" content="A verified TFTP recovery image for one board: 6,029,627 bytes, checksums, flash map and a beginner's guide.">
+<meta property="og:image" content="assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="#top">tp_recovery<span>.bin</span></a>
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="#why">Inside</a>
+    <a href="#flash">Flash</a>
+    <a href="#file">Checksums</a>
+    <a href="guide.html">Guide</a>
+  </nav>
+  <a class="bar-gh" href="https://github.com/x-legion/archer-c20-v5-openwrt">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.35c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.88-1.17-.88-1.17-.72-.49.05-.48.05-.48.8.06 1.22.82 1.22.82.71 1.21 1.85.86 2.3.66.07-.51.28-.86.5-1.06-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    <span>Repository</span>
+  </a>
+</header>
+
+<main id="main">
+
+  <!-- ─────────────────────────────── 1 · hero ─────────────────────────────── -->
+  <section class="hero" id="top" data-enter>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>A working OpenWrt image for the Archer&nbsp;C20&nbsp;v5.</h1>
+        <p class="hero-id"><span class="mono">tp_recovery.bin</span> · 6,029,627 bytes · md5 <span class="mono">399e7e56…b32d0</span></p>
+        <p class="hero-lede">
+          TP-Link never published a recovery file for this board, and OpenWrt cannot build one,
+          because the image has to carry the vendor's own bootloader. This one does. Serve it over
+          TFTP, hold the reset button, and the router installs itself.
+        </p>
+        <div class="hero-act">
+          <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+          <a class="btn btn-line" href="guide.html">Read the beginner's guide</a>
+        </div>
+        <p class="hero-note">OpenWrt 24.10.8 · MT7628NN · 8 MiB flash · built from upstream, checked byte by byte</p>
+      </div>
+
+      <div class="hero-visual" data-visual>
+        <svg class="hero-fallback" viewBox="0 0 420 330" role="img" aria-label="Line drawing of the Archer C20 v5: a slim body with three upright antennas and a status light.">
+          <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M58 196 196 160 380 196 240 234Z"/>
+            <path d="M58 196v30l182 40v-32Z"/>
+            <path d="M380 196v30l-140 40v-32Z"/>
+            <path d="M96 182c-4-52-6-88-6-108"/>
+            <path d="M130 173c-2-56-3-95-3-118"/>
+            <path d="M164 164c0-58 1-99 2-124"/>
+            <path d="M96 74l-4-10M130 55l-2-10M166 40l2-10"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="104" cy="208" r="3.4"/>
+            <circle cx="122" cy="212" r="3.4" opacity=".35"/>
+            <circle cx="140" cy="216" r="3.4" opacity=".35"/>
+          </g>
+        </svg>
+        <canvas class="hero-canvas" data-scene aria-hidden="true"></canvas>
+        <button class="motion-btn" data-motion type="button" hidden>Pause motion</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 2 · why ─────────────────────────────── -->
+  <section class="sec why" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 id="why-h">Two partitions, one file.</h2>
+      <div class="why-grid">
+        <div class="why-text">
+          <p>
+            A stock C20 v5 boots from a 128 KiB bootloader sitting at <span class="mono">0x30000</span>. That
+            bootloader has a recovery mode: power on holding reset and it fetches
+            <span class="mono">tp_recovery.bin</span> from <span class="mono">192.168.0.66</span> and writes it
+            straight into flash. OpenWrt's release server ships only a <em>sysupgrade</em> image, which
+            has no bootloader in it, so that write would leave the router with nothing to boot.
+          </p>
+          <p>
+            This file is the missing half: both bootloader slots filled with the vendor's own U-Boot,
+            then the pristine OpenWrt image appended at the exact offset the header declares. Nothing
+            is patched, nothing is re-signed.
+          </p>
+          <p>
+            The 512-byte header in front of the kernel is written by OpenWrt's own
+            <span class="mono">mktplinkfw2</span> for the <span class="mono">8MSUmtk</span> layout, so the
+            vendor bootloader reads the same offsets it expects from a stock TP-Link file.
+          </p>
+          <p class="mono src-line">source · openwrt/openwrt 86e7353bff2a · ramips/mt76x8 · tplink_archer-c20-v5</p>
+        </div>
+        <figure class="map" role="img" aria-label="Flash map, 0 to 8 MiB: factory-uboot 0x0 to 0x30000, boot 0x30000 to 0x50000, OpenWrt firmware 0x50000 to 0x7C0000, MAC and radio data 0x7C0000 to 0x800000.">
+          <div class="map-bar" aria-hidden="true">
+            <span class="seg seg-uboot" style="--span:196608"></span>
+            <span class="seg seg-boot" style="--span:131072"></span>
+            <span class="seg seg-fw" style="--span:7798784"><b>OpenWrt 24.10.8</b></span>
+            <span class="seg seg-keep" style="--span:262144"></span>
+          </div>
+          <dl class="map-rows mono">
+            <div><dt><i class="k k-uboot"></i>0x000000–0x030000</dt><dd>factory-uboot <span>192 KiB</span></dd></div>
+            <div><dt><i class="k k-boot"></i>0x030000–0x050000</dt><dd>boot · vendor U-Boot <span>128 KiB</span></dd></div>
+            <div><dt><i class="k k-fw"></i>0x050000–0x7C0000</dt><dd>firmware · OpenWrt 24.10.8 <span>7.6 MiB</span></dd></div>
+            <div><dt><i class="k k-keep"></i>0x7C0000–0x800000</dt><dd>config · rom · radio <span>256 KiB</span></dd></div>
+          </dl>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 3 · the moment ─────────────────────────────── -->
+  <section class="sec flash" id="flash" aria-labelledby="flash-h" data-moment>
+    <div class="wrap">
+      <h2 id="flash-h">Ninety seconds, four beats.</h2>
+      <div class="flash-body">
+        <ol class="beats">
+          <li class="beat" data-beat="1">
+            <h3><span class="n mono">01</span> Address the laptop <span class="mono">192.168.0.66</span></h3>
+            <p>Static IPv4 on the wired interface, mask <span class="mono">255.255.255.0</span>, no gateway. The
+              router looks for that address and no other.</p>
+          </li>
+          <li class="beat" data-beat="2">
+            <h3><span class="n mono">02</span> Serve the file</h3>
+            <p>Drop <span class="mono">tp_recovery.bin</span> in a TFTP server's root and start it on the same
+              interface. <span class="mono">tftp-serve.py</span> in the repository is 60 lines of Python.</p>
+          </li>
+          <li class="beat" data-beat="3">
+            <h3><span class="n mono">03</span> Power on holding reset</h3>
+            <p>Keep the pin in. Around seven seconds in, the router asks
+              <span class="mono">192.168.0.66</span> for the file and your server logs the request. Let go of
+              the button as the transfer starts.</p>
+          </li>
+          <li class="beat" data-beat="4">
+            <h3><span class="n mono">04</span> Wait for <span class="mono">192.168.1.1</span></h3>
+            <p>Six megabytes over a 100 Mbit port, then a reboot. OpenWrt comes up on
+              <span class="mono">192.168.1.1</span> with no root password set. Set one first.</p>
+          </li>
+        </ol>
+
+        <div class="bench" aria-hidden="true">
+          <svg class="bench-svg" viewBox="0 0 460 300" fill="none">
+            <!-- link -->
+            <path class="bench-link" d="M132 214h196" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/>
+            <!-- packets -->
+            <g class="bench-packets" fill="currentColor">
+              <circle cx="132" cy="214" r="3.2"/><circle cx="132" cy="214" r="3.2"/>
+              <circle cx="132" cy="214" r="3.2"/><circle cx="132" cy="214" r="3.2"/>
+              <circle cx="132" cy="214" r="3.2"/>
+            </g>
+            <!-- laptop -->
+            <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M40 160h96v54H40z"/>
+              <path d="M32 226h112l-8 8H40z"/>
+            </g>
+            <text class="bench-t mono" x="88" y="204" text-anchor="middle">.66</text>
+            <!-- router -->
+            <g stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+              <path d="M320 200h104v22H320z"/>
+              <path d="M336 200c-2-24-3-38-3-46M360 200c-1-24-1-38-1-46M384 200c0-24 1-38 1-46"/>
+            </g>
+            <circle class="bench-led" cx="412" cy="211" r="3.6" fill="currentColor"/>
+            <text class="bench-t mono" x="372" y="258" text-anchor="middle">C20 v5</text>
+          </svg>
+
+          <div class="bench-read">
+            <div class="bench-line">
+              <span class="bench-label mono" data-bench-label>waiting for reset</span>
+              <span class="bench-count mono" data-bench-count>0 %</span>
+            </div>
+            <div class="bench-track"><span class="bench-fill" data-bench-fill></span></div>
+            <div class="bench-stages mono" aria-hidden="true">
+              <span data-tick="1">.66</span><span data-tick="2">tftp</span><span data-tick="3">reset</span><span data-tick="4">192.168.1.1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="flash-tail">Full walkthrough, with the Windows, macOS and Linux settings for each
+        step: <a class="link-u" href="guide.html">the beginner's guide</a>.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 4 · file ─────────────────────────────── -->
+  <section class="sec file" id="file" aria-labelledby="file-h">
+    <div class="wrap">
+      <h2 id="file-h">The numbers, so you can check them.</h2>
+      <div class="file-grid">
+        <dl class="spec">
+          <div><dt>file size</dt><dd class="mono">6,029,627 B</dd></div>
+          <div><dt>md5</dt><dd class="mono">399e7e56b4edd3ea467a90462f7b32d0</dd></div>
+          <div><dt>sha256</dt><dd class="mono">f2c96338…a887abb4</dd></div>
+          <div><dt>header</dt><dd class="mono">v3 · hw_id 0xc200005</dd></div>
+          <div><dt>kernel offset</dt><dd class="mono">0x200</dd></div>
+          <div><dt>rootfs offset</dt><dd class="mono">0x1F0E0C</dd></div>
+          <div><dt>firmware max</dt><dd class="mono">0x770000</dd></div>
+          <div><dt>squashfs</dt><dd class="mono">4.0 · 1,354 inodes</dd></div>
+          <div><dt>bootloader</dt><dd class="mono">U-Boot 1.1.3 · both slots</dd></div>
+        </dl>
+        <div class="file-copy">
+          <p>Download, then put the file's fingerprint next to the one above before you serve it. Two
+            minutes of typing saves an evening.</p>
+          <pre class="code"><code>md5sum tp_recovery.bin          <span class="c"># linux</span>
+md5 tp_recovery.bin             <span class="c"># macOS</span>
+certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code></pre>
+          <p class="small">Every value here was read back out of the shipped file by
+            <span class="mono">verify.py</span>, in this repository. Run it yourself if you want the same
+            output.</p>
+          <p class="small">Nothing personal travels in it: no MAC address, no radio calibration, no vendor
+            keys. Those live in the last 256 KiB of the flash and this image does not reach them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 5 · need ─────────────────────────────── -->
+  <section class="sec need" id="need" aria-labelledby="need-h">
+    <div class="wrap">
+      <h2 id="need-h">What has to be on the desk.</h2>
+      <ul class="need-list">
+        <li><span class="need-k mono">01</span><span class="need-v">The router, label saying <b>v5</b></span><span class="need-n">US and EU builds both work. v1 to v4 do not — this file would wreck them.</span></li>
+        <li><span class="need-k mono">02</span><span class="need-v">One Ethernet cable, in a <b>LAN</b> port</span><span class="need-n">Yellow ports, never the blue WAN. The router has no wireless in recovery.</span></li>
+        <li><span class="need-k mono">03</span><span class="need-v">A laptop with a wired port</span><span class="need-n">Windows, macOS or Linux. Set the address to 192.168.0.66 for ten minutes.</span></li>
+        <li><span class="need-k mono">04</span><span class="need-v">A TFTP server</span><span class="need-n">Ours, tftpd-hpa, Tftpd64 or SolarWinds. Allow it through the firewall on UDP 69.</span></li>
+        <li><span class="need-k mono">05</span><span class="need-v">Twenty minutes and a steady plug</span><span class="need-n">No power cuts between the request and the reboot. Nothing else is required.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 6 · risk ─────────────────────────────── -->
+  <section class="sec risk" id="risk" aria-labelledby="risk-h">
+    <div class="wrap">
+      <h2 id="risk-h">When it goes wrong.</h2>
+      <div class="risk-list">
+        <div class="risk-row">
+          <h3>The server never gets a request</h3>
+          <p>Cable in a WAN port, the laptop is not on <span class="mono">192.168.0.66</span>, or the
+            firewall is eating UDP 69. Fix one of those and repeat the reset.</p>
+        </div>
+        <div class="risk-row">
+          <h3>The transfer ends and it keeps blinking</h3>
+          <p>It did not take. Power-cycle and repeat: the vendor bootloader is untouched and will take
+            the file again. This happens on the first attempt often enough to be normal.</p>
+        </div>
+        <div class="risk-row">
+          <h3>Something answers at <span class="mono">192.168.0.1</span></h3>
+          <p>That is TP-Link's web recovery, not TFTP, and it wants a different file — <span class="mono">boot.bin</span>,
+            built with the recipe in the repository README. Do not feed it this image.</p>
+        </div>
+        <div class="risk-row risk-hot">
+          <h3>Never a plain sysupgrade in the stock web UI</h3>
+          <p>That is the one mistake that bricks these boards. The stock upgrade page accepts an image
+            with no bootloader, writes half of it, and stops. If you only remember one line from this
+            page: TFTP, not the upgrade box.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 7 · after ─────────────────────────────── -->
+  <section class="sec after" id="after" aria-labelledby="after-h">
+    <div class="wrap">
+      <h2 id="after-h">The first ten minutes in OpenWrt.</h2>
+      <div class="after-grid">
+        <ol class="after-steps">
+          <li>
+            <h3>Back to DHCP, then <span class="mono">192.168.1.1</span></h3>
+            <p>Undo the static address. Replug the cable so the laptop asks for a new lease, then open
+              LuCI in a browser.</p>
+          </li>
+          <li>
+            <h3>Set the root password</h3>
+            <p>The first login is <span class="mono">root</span> with no password. Set one over SSH
+              (<span class="mono">passwd</span>) or in System → Administration before anything else.</p>
+          </li>
+          <li>
+            <h3>Turn the radios on</h3>
+            <p>Wi-Fi starts disabled. Network → Wireless, enable 2.4 and 5 GHz, and set your country so
+              the 5 GHz channels are legal where you are.</p>
+          </li>
+          <li>
+            <h3>Confirm what you got</h3>
+            <p>Overview should read OpenWrt 24.10.8, target <span class="mono">ramips/mt76x8</span>, 64 MiB of
+              RAM. If it says anything else, you flashed something else.</p>
+          </li>
+        </ol>
+        <aside class="after-aside">
+          <h3>Later upgrades</h3>
+          <p>Once OpenWrt is running, upgrade from LuCI with the ordinary
+            <span class="mono">squashfs-sysupgrade.bin</span> from downloads.openwrt.org.</p>
+          <h3 class="aside-second">Keep the way back</h3>
+          <p>Leave <span class="mono">tp_recovery.bin</span> on a disk you will still have in two years. A
+            failed upgrade costs one resets-and-TFTP cycle if you kept it, and a serial cable if you
+            did not.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 8 · close ─────────────────────────────── -->
+  <section class="close" id="get" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Everything is in the repository.</h2>
+      <p class="close-lede">The image, the checksums, the checker, the TFTP server and the long-form
+        guide. Fork it, mirror it, host it on your own LAN — a recovery file you cannot reach is not a
+        recovery file.</p>
+      <div class="close-act">
+        <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+        <a class="btn btn-line" href="https://github.com/x-legion/archer-c20-v5-openwrt">Open the repository</a>
+      </div>
+      <div class="close-verified">
+        <span>md5 <b>399e7e56b4edd3ea467a90462f7b32d0</b></span>
+        <span>sha256 <b>f2c96338d76590d2552ca75e7d23f38bc09149b688f95fcc8fc2e642a887abb4</b></span>
+      </div>
+      <dl class="close-files">
+        <div><dt><a class="link-u mono" href="tp_recovery.bin" download>tp_recovery.bin</a></dt><dd>the image · 6.0 MB</dd></div>
+        <div><dt><a class="link-u mono" href="guide.html">guide.html</a></dt><dd>beginner's walkthrough</dd></div>
+        <div><dt><a class="link-u mono" href="checksums.txt">checksums.txt</a></dt><dd>md5 and sha256</dd></div>
+        <div><dt><a class="link-u mono" href="tftp-serve.py">tftp-serve.py</a></dt><dd>server, no dependencies</dd></div>
+        <div><dt><a class="link-u mono" href="verify.py">verify.py</a></dt><dd>reads the layout back out</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Assembled from <a class="link-u" href="https://downloads.openwrt.org/releases/24.10.8/targets/ramips/mt76x8/">OpenWrt 24.10.8</a>
+      and the stock bootloader, following <a class="link-u" href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt #2623</a>.</p>
+    <p>Not affiliated with TP-Link or the OpenWrt project. Structure verified byte by byte; not yet
+      booted on physical hardware by its maintainer.</p>
+  </div>
+</footer>
+
+<script type="importmap">
+{ "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+    "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js"
+} }
+</script>
+<script type="module" src="assets/site.js"></script>
+</body>
+</html>

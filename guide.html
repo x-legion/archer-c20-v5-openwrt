@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" data-type="product" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flashing OpenWrt on a TP-Link Archer C20 v5 — the beginner's guide — tp_recovery.bin</title>
+<meta name="description" content="Step-by-step, plain-language walkthrough: download the verified image, set a static address, run a TFTP server, hold reset, and reach OpenWrt at 192.168.1.1.">
+<meta name="page-type" content="product">
+<meta name="site-kind" content="tech">
+<meta name="theme-color" content="#eeeeeb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Flashing OpenWrt on a TP-Link Archer C20 v5 — the beginner's guide">
+<meta property="og:image" content="assets/share.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="doc-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="mark" href="index.html">tp_recovery<span>.bin</span></a>
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="index.html#why">Inside</a>
+    <a href="index.html#flash">Flash</a>
+    <a href="index.html#file">Checksums</a>
+    <a href="guide.html" aria-current="page">Guide</a>
+  </nav>
+  <a class="bar-gh" href="https://github.com/x-legion/archer-c20-v5-openwrt">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.35c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.88-1.17-.88-1.17-.72-.49.05-.48.05-.48.8.06 1.22.82 1.22.82.71 1.21 1.85.86 2.3.66.07-.51.28-.86.5-1.06-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    <span>Repository</span>
+  </a>
+</header>
+
+<main id="main" class="doc-main">
+  <div class="wrap doc-wrap">
+    <p class="doc-kicker mono">beginner's walkthrough · Archer C20 v5 only</p>
+    <h1>Flashing OpenWrt on a TP-Link Archer C20 v5 — the beginner's guide</h1>
+    <div class="doc-actions">
+      <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+      <a class="btn btn-line" href="index.html">Back to the overview</a>
+    </div>
+    <div class="doc-grid">
+      <article class="doc">
+<p>This guide assumes you have <strong>never</strong> used a terminal, a TFTP server, or flashed a router.
+It is written for the <strong>Archer C20 v5</strong> only. Read it once before you start, then follow it step by step.</p>
+<p>Everything you need is in this repository:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>what it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tp_recovery.bin</code></td>
+<td>the firmware file you will send to the router (6,029,627 bytes)</td>
+</tr>
+<tr>
+<td><code>checksums.txt</code></td>
+<td>the fingerprints of that file, so you can prove it downloaded intact</td>
+</tr>
+<tr>
+<td><code>tftp-serve.py</code></td>
+<td>a tiny TFTP server, in case you don't want to install one</td>
+</tr>
+<tr>
+<td><code>verify.py</code></td>
+<td>an optional program that shows what is inside the file</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Read this first.</strong> Flashing firmware can brick a router. This method is the safest one that
+exists for this model — the vendor bootloader stays in place and can always try again — but you
+still have to follow it. Do not unplug the router while it is receiving the file.</p>
+</blockquote>
+<h2>Step 1 — Check the router is really a v5</h2>
+<p>Turn the router upside down. On the label, find the line that says <strong>Model</strong> and <strong>Ver:</strong></p>
+<pre><code>Model: Archer C20          Ver: 5.0
+</code></pre>
+<ul>
+<li><code>Ver: 5.0</code> → you are in the right place.</li>
+<li><code>Ver: 1.0</code>, <code>2.0</code>, <code>3.0</code>, <code>4.0</code> → <strong>stop</strong>. This file is only for v5, and using it on another
+  version can make the router unrecoverable.</li>
+<li><code>Ver: 5.0</code> from the US or the EU shop both work with this file.</li>
+</ul>
+<p>You also need, on the desk:</p>
+<ol>
+<li>One <strong>Ethernet cable</strong> (the one that came in the box is fine).</li>
+<li>A laptop or PC with a <strong>wired Ethernet port</strong> running Windows, macOS or Linux.</li>
+<li>About <strong>20 minutes</strong> and a power socket you won't kick.</li>
+</ol>
+<h2>Step 2 — Download the file and check it</h2>
+<ol>
+<li>Download <code>tp_recovery.bin</code> from this repository.</li>
+<li>Open <code>checksums.txt</code> and compare the fingerprints. Compare <strong>every character</strong>.</li>
+</ol>
+<p><strong>On Windows</strong> (Command Prompt, in the folder you downloaded to):</p>
+<pre><code class="language-bat">certutil -hashfile tp_recovery.bin MD5
+</code></pre>
+<p><strong>On macOS:</strong></p>
+<pre><code class="language-bash">md5 tp_recovery.bin
+</code></pre>
+<p><strong>On Linux:</strong></p>
+<pre><code class="language-bash">md5sum tp_recovery.bin
+</code></pre>
+<p>You must get exactly:</p>
+<pre><code>399e7e56b4edd3ea467a90462f7b32d0
+</code></pre>
+<p>If it does not match, the download broke. Download it again — do not flash a file that fails this.</p>
+<h2>Step 3 — Give your laptop the address 192.168.0.66</h2>
+<p>The router, when it wakes up in recovery mode, will look for a server at exactly <strong>192.168.0.66</strong>.
+That server is your laptop, so the laptop needs that address for a few minutes.</p>
+<p><strong>Windows 10 / 11</strong></p>
+<ol>
+<li>Press <code>Win + R</code>, type <code>ncpa.cpl</code>, press Enter. (Or: Settings → Network → Change adapter options.)</li>
+<li>Right-click your <strong>Ethernet</strong> adapter → <strong>Properties</strong>.</li>
+<li>Select <strong>Internet Protocol Version 4 (TCP/IPv4)</strong> → <strong>Properties</strong>.</li>
+<li>Choose <strong>Use the following IP address</strong> and fill in:
+   * IP address: <code>192.168.0.66</code>
+   * Subnet mask: <code>255.255.255.0</code>
+   * Default gateway: <em>leave empty</em>
+   * DNS: <em>leave empty</em></li>
+<li>OK, OK, Close.</li>
+</ol>
+<p><strong>macOS</strong></p>
+<ol>
+<li>System Settings → Network → your <strong>Ethernet</strong> service → <strong>Details…</strong></li>
+<li><strong>TCP/IP</strong> → Configure IPv4: <strong>Manually</strong></li>
+<li>IP address <code>192.168.0.66</code>, Subnet mask <code>255.255.255.0</code>, Router empty → <strong>OK</strong>.</li>
+</ol>
+<p><strong>Linux</strong> (adjust <code>eth0</code> to your interface name):</p>
+<pre><code class="language-bash">sudo ip addr add 192.168.0.66/24 dev eth0
+sudo ip link set eth0 up
+</code></pre>
+<p>You can undo this after flashing (Windows: switch back to <em>Obtain an IP address automatically</em>;
+Linux: <code>sudo ip addr del 192.168.0.66/24 dev eth0</code>).</p>
+<h2>Step 4 — Start a TFTP server on your laptop</h2>
+<p>A TFTP server is just a program that hands one file to whoever asks. Put <code>tp_recovery.bin</code> in its
+folder and start it.</p>
+<h3>Easiest, with nothing to install (Windows, macOS, Linux)</h3>
+<p>You need Python 3, which is already on macOS and Linux, and free from
+<a href="https://www.python.org/downloads/">python.org</a> on Windows. Open a terminal <strong>in the folder that
+holds <code>tp_recovery.bin</code></strong> and run our server:</p>
+<pre><code class="language-bash"># Linux and macOS
+sudo python3 tftp-serve.py
+
+# Windows (open Command Prompt as Administrator in that folder)
+python tftp-serve.py
+</code></pre>
+<p>It prints <code>TFTP server on 0.0.0.0:69</code> and then a line every time a router asks for the file.</p>
+<h3>Or with a normal program</h3>
+<ul>
+<li><strong>Windows:</strong> install <a href="https://pjo2.github.io/tftpd64/">Tftpd64</a> (or SolarWinds TFTP Server),
+  set its <em>Base Directory</em> to the folder holding <code>tp_recovery.bin</code>, and start the service.
+  Tftpd64 binds all interfaces, which is fine — the router will ask for 192.168.0.66 itself.</li>
+<li><strong>Linux:</strong> <code>sudo apt install tftpd-hpa</code>, then set <code>TFTP_DIRECTORY="/path/to/this/folder"</code> in
+  <code>/etc/default/tftpd-hpa</code> and <code>sudo systemctl restart tftpd-hpa</code>.</li>
+<li><strong>macOS:</strong> the built-in server works: edit <code>/etc/inetd.conf</code>, uncomment the <code>tftp</code> line so the
+  directory points at your folder, then <code>sudo launchctl load -w /System/Library/LaunchDaemons/tftp.plist</code>.</li>
+</ul>
+<blockquote>
+<p><strong>Firewall:</strong> if Windows Defender or Little Snitch asks whether to allow incoming connections,
+<strong>allow</strong> it. A blocked UDP port 69 is the single most common reason this fails.
+Use a <em>Private</em> network, not a <em>Public</em> one — Windows blocks more on Public.</p>
+</blockquote>
+<p>Leave the server running. Do not close that window.</p>
+<h2>Step 5 — The reset dance</h2>
+<ol>
+<li><strong>Unplug the router's power.</strong> Everything off.</li>
+<li>Plug the Ethernet cable from a <strong>LAN</strong> port on the router (any of the yellow ones — <strong>not</strong> the
+   blue WAN port) into your laptop.</li>
+<li>Find a pen or a paperclip. Press and <strong>hold</strong> the <strong>RESET</strong> hole on the back.</li>
+<li><strong>While still holding</strong>, plug the power back in.</li>
+<li>Keep holding for about 7 seconds. Watch the lights and, more importantly, your TFTP window.</li>
+<li>When the TFTP window prints a request for <code>tp_recovery.bin</code>, <strong>let go of RESET</strong>.</li>
+</ol>
+<p>The lights blink fast while the router is receiving and writing. The transfer takes a few seconds
+to a minute, then the router reboots by itself.</p>
+<p><strong>Do not touch the power during this part.</strong> Give it 2 minutes even if nothing seems to happen.</p>
+<h3>What you should see, in order</h3>
+<pre><code>[15:55:57] RRQ from 192.168.0.2:1024  'tp_recovery.bin'  opts=none
+[15:55:57]   -&gt; serving 6029627 bytes, blksize=512
+[15:56:04]   -&gt; transfer complete (6029627 bytes)
+</code></pre>
+<p><em>(The numbers in brackets are just the time of day; the words matter.)</em></p>
+<p>The router's address <code>192.168.0.2</code> in that first line is the proof you are talking to the right
+device. If your server never prints anything, go to Troubleshooting.</p>
+<h2>Step 6 — Connect to OpenWrt</h2>
+<ol>
+<li>Put your laptop's network settings back to automatic (DHCP).</li>
+<li>Unplug and replug the Ethernet cable, or unplug it from the laptop and plug it back in, so your
+   laptop asks for a fresh address.</li>
+<li>Open <code>http://192.168.1.1</code> in a browser.</li>
+</ol>
+<p>The first screen is LuCI, OpenWrt's web interface. <strong>Log in as <code>root</code> and leave the password
+empty</strong>, then set a password immediately (<strong>System → Administration</strong>).</p>
+<p>Then, on the same page or over SSH:</p>
+<pre><code class="language-bash">ssh root@192.168.1.1
+passwd
+</code></pre>
+<p>Wi-Fi is switched off by default. Turn it on in <strong>Network → Wireless</strong> and set your country, so
+the 5 GHz radio gets the right channels.</p>
+<p>That's it — you are running OpenWrt 24.10.8 on a router that cost about €20.</p>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The TFTP window stays silent</td>
+<td>The router never reached your laptop</td>
+<td>Check the cable is in a <strong>LAN</strong> port, your IP really is 192.168.0.66, and the firewall allows UDP 69. Retry from Step 5.</td>
+</tr>
+<tr>
+<td><code>File not found</code> in the TFTP log</td>
+<td>The server is running, but not in the folder with the file</td>
+<td>Move <code>tp_recovery.bin</code> into the server's root folder and restart the server. Check the name is exactly <code>tp_recovery.bin</code>, no <code>(1)</code> and no <code>.bin.bin</code>.</td>
+</tr>
+<tr>
+<td>The transfer finishes but the router keeps blinking</td>
+<td>The write did not take</td>
+<td>Press RESET and power-cycle again and repeat Step 5. The stock bootloader is still there and will accept the file again. This is normal on the first try.</td>
+</tr>
+<tr>
+<td><code>http://192.168.0.1</code> answers</td>
+<td>You are in TP-Link <strong>web</strong> recovery, not TFTP</td>
+<td>That mode wants a different file (<code>boot.bin</code>, built by the recipe in the repo README). Either use it, or stay on the TFTP method.</td>
+</tr>
+<tr>
+<td><code>http://192.168.1.1</code> does not answer</td>
+<td>OpenWrt is still booting, or DHCP failed</td>
+<td>Wait 60 s. Then set a static <code>192.168.1.10 / 255.255.255.0</code> on the laptop if DHCP is unavailable.</td>
+</tr>
+<tr>
+<td>Everything is dead, no lights at all</td>
+<td>Something else went wrong</td>
+<td>Last resort is the serial console (header <code>J1</code> inside the case, 115200 8n1). Do not throw the router away before trying that.</td>
+</tr>
+</tbody>
+</table>
+<h3>The one mistake that bricks these routers</h3>
+<p>Uploading an <strong>OpenWrt <code>sysupgrade.bin</code></strong> to the <strong>stock TP-Link web interface</strong>. That interface
+expects an image with the vendor bootloader inside it, quietly accepts almost anything, and leaves
+the router half-written. It is the reason most "bricked C20 v5" threads exist. Use the TFTP method
+in this guide, or the <code>boot.bin</code> recipe in the README — never a bare sysupgrade file from the stock
+UI.</p>
+<h2>Going back to TP-Link's firmware (optional)</h2>
+<p>You do not need to. If you want to: download the stock <code>Archer C20(US)_V5</code> firmware from TP-Link,
+build the <code>boot.bin</code> described in the repository README, and flash it with the TFTP method above or
+through TP-Link web recovery at <code>192.168.0.1</code>. Keep <code>tp_recovery.bin</code> on your disk either way — it is
+the way back into OpenWrt.</p>
+<h2>Honest fine print</h2>
+<ul>
+<li>This image was assembled from the official OpenWrt <code>24.10.8</code> sysupgrade image and the stock
+  bootloader dumps, and its structure was verified byte by byte (<code>verify.py</code>). <strong>It has not been
+  booted on physical hardware by its maintainer.</strong> The recipe is the one documented in
+  <a href="https://github.com/openwrt/openwrt/pull/2623"><code>openwrt/openwrt</code> PR #2623</a> and used by other
+  C20 v5 owners.</li>
+<li>The image only touches the <code>factory-uboot</code>, <code>boot</code> and <code>firmware</code> flash regions. Your MAC address
+  and radio calibration (<code>rom</code>, <code>romfile</code>, <code>radio</code>, <code>config</code>) are left alone.</li>
+<li>Not affiliated with TP-Link or the OpenWrt project. TP-Link and Archer are trademarks of their
+  owners; OpenWrt is a separate open-source project.</li>
+</ul>
+      </article>
+      <aside class="doc-aside" aria-label="The file">
+        <p class="mono doc-aside-name">tp_recovery.bin</p>
+        <p class="doc-aside-meta">6,029,627 bytes · OpenWrt 24.10.8 · Archer C20 v5</p>
+        <p class="mono doc-aside-md5">md5 399e7e56b4edd3ea467a90462f7b32d0</p>
+        <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+        <a class="link-u doc-aside-link" href="index.html#file">Every checksum</a>
+      </aside>
+    </div>
+    <div class="doc-foot">
+      <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+      <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt">Repository</a>
+      <a class="link-u" href="index.html">Overview</a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>Image built from <a class="link-u" href="https://downloads.openwrt.org/releases/24.10.8/targets/ramips/mt76x8/">OpenWrt 24.10.8</a>
+      and the stock bootloader, following <a class="link-u" href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt #2623</a>.</p>
+    <p>Not affiliated with TP-Link or the OpenWrt project.</p>
+  </div>
+</footer>
+</body>
+</html>
