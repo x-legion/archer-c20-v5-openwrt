@@ -18,6 +18,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..700&family=Funnel+Sans:wght@400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  /* editions & Flux additions — token-matched, scoped to this page */
+  .edition-pill{
+    display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px;
+    width:fit-content; max-width:100%; margin-top:clamp(14px,2vh,20px); padding:8px 14px;
+    border:1px solid var(--rule-strong); border-radius:999px; background:var(--p-surface);
+    font-family:var(--font-mono); font-size:.78rem; color:var(--p-muted);
+  }
+  .edition-pill b{font-weight:500; color:var(--p-ink)}
+  .edition-pill .dot{display:inline-block; width:6px; height:6px; margin-right:7px;
+    border-radius:50%; background:var(--p-accent); vertical-align:middle}
+  .editions .why-grid{align-items:stretch}
+  .edition-card{display:grid; gap:10px; align-content:start}
+  .edition-card p{margin:0}
+  .edition-tag{font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--p-accent)}
+  .edition-tag.is-planned{color:var(--p-muted)}
+  .edition-links{margin-top:2px; font-size:.8125rem; color:var(--p-muted)}
+  .edition-flux{margin-top:clamp(24px,3.4vh,36px); padding-top:clamp(16px,2.4vh,24px);
+    border-top:1px solid var(--rule); font-size:.9375rem; color:var(--p-muted); max-width:68ch}
+  .edition-flux b{color:var(--p-ink); font-weight:600}
+  .after-note{margin-top:clamp(18px,2.6vh,26px); max-width:64ch}
+  .after-note + .after-grid{margin-top:clamp(22px,3.2vh,34px)}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -56,6 +79,10 @@
         </div>
         <p class="hero-alt">বাংলায় পড়তে চান? <a class="link-u" href="guide.html?lang=bn" lang="bn">বাংলা গাইড</a></p>
         <p class="hero-note">OpenWrt 24.10.8 · MT7628NN · 8 MiB flash · built from upstream, checked byte by byte</p>
+        <p class="edition-pill">
+          <span><span class="dot" aria-hidden="true"></span>Current · <b>Recovery v24.10.8</b></span>
+          <span>Planned · <b>Fast v25.12.6</b></span>
+        </p>
       </div>
 
       <div class="hero-visual" data-visual>
@@ -271,10 +298,46 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
     </div>
   </section>
 
-  <!-- ─────────────────────────────── 7 · after ─────────────────────────────── -->
+  <!-- ─────────────────────────────── 7 · editions ──────────────────────────── -->
+  <section class="sec editions" id="editions" aria-labelledby="editions-h">
+    <div class="wrap">
+      <h2 id="editions-h">Two editions, one board.</h2>
+      <div class="why-grid">
+        <div class="after-aside edition-card">
+          <p class="mono edition-tag">Current · shipped</p>
+          <h3>Recovery — v24.10.8</h3>
+          <p>Pristine official 24.10.8 sysupgrade appended after both bootloader slots. Nothing is
+            pruned or preconfigured: first login is <span class="mono">root</span> with no password,
+            and both radios start off.</p>
+          <p class="edition-links"><a class="link-u" href="tp_recovery.bin" download>tp_recovery.bin</a> ·
+            <a class="link-u" href="#file">checksums</a> ·
+            <a class="link-u" href="guide.html">first-login walkthrough</a></p>
+        </div>
+        <div class="after-aside edition-card">
+          <p class="mono edition-tag is-planned">Planned · not yet built or published</p>
+          <h3>Fast — v25.12.6-c20v5-fast</h3>
+          <p>Pruned 25.12.6 Image Builder image with a baked config: admin on LAN and Wi-Fi, both
+            radios already on, no first-login steps. Target ≤5.0 MB, overlay ≥2.5 MB free.</p>
+          <p class="edition-links">No image, checksum or download yet — see
+            <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt#editions">README editions</a> for the build inputs.</p>
+        </div>
+      </div>
+      <p class="edition-flux"><b>Flux edition — planned second variant, evaluating.</b> A separate
+        image using the third-party Flux WebUI, built as <span class="mono">flux-full</span> plus a
+        hidden <span class="mono">luci-base</span>. It is risky as the sole admin UI and viable only
+        as a clearly-labeled extra; no field reports on mt76x8 / 8 MB devices. Not built, not
+        published, not hardware-tested. Details:
+        <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt#flux-edition-planned-second-variant">README</a>.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────────────────── 8 · after ─────────────────────────────── -->
   <section class="sec after" id="after" aria-labelledby="after-h">
     <div class="wrap">
       <h2 id="after-h">The first ten minutes in OpenWrt.</h2>
+      <p class="after-note small">These four steps are for the shipped <b>Recovery v24.10.8</b>
+        edition: root with no password, radios off. The planned <b>Fast v25.12.6</b> edition has admin
+        reachable on LAN and Wi-Fi with no first-login steps, so none of this applies to it.</p>
       <div class="after-grid">
         <ol class="after-steps">
           <li>
@@ -311,7 +374,7 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
     </div>
   </section>
 
-  <!-- ─────────────────────────────── 8 · close ─────────────────────────────── -->
+  <!-- ─────────────────────────────── 9 · close ─────────────────────────────── -->
   <section class="close" id="get" aria-labelledby="close-h">
     <div class="wrap">
       <h2 id="close-h">Everything is in the repository.</h2>

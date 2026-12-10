@@ -9,6 +9,22 @@ bootloader is not redistributable.
 The site is a **distribution page and guide** in one: download the verified file, understand what is
 inside it, and follow the steps to flash it without bricking the unit.
 
+## Editions
+- **Recovery — v24.10.8** (current, shipped): pristine upstream sysupgrade plus both bootloader
+  slots; first-login setup required (root password, radios off).
+- **Fast — v25.12.6-c20v5-fast** (planned / not yet built or published): pruned Image Builder image,
+  admin preconfigured on LAN and Wi-Fi, both radios on, no first-login steps.
+- **Flux edition — planned, second variant** (not built, not published, not hardware-tested): risky as the
+  sole UI but viable as a clearly-labeled extra, built as `flux-full` plus a hidden `luci-base`, with
+  no field reports on mt76x8 / 8 MB devices.
+
+## Next edition
+**Planned / not yet built or published.** `v25.12.6-c20v5-fast` targets the current stable OpenWrt
+25.12.6 (24.10 is EOL), built with the Image Builder and reduced to a target of ≤5.0 MB with ≥2.5 MB
+free overlay. It keeps LuCI over HTTPS and bakes the LAN/WAN, radio, firewall and admin settings so
+the first boot needs no onboarding. No image, checksum, size, download link or hardware test exists
+yet.
+
 ## Who it serves
 Someone holding a C20 v5 — usually stock and unusable, or half-bricked by a bad flash — a laptop, an
 Ethernet cable and about twenty minutes. Technical enough to open a terminal if told exactly what to
@@ -25,6 +41,16 @@ procedure. Trust is built by measurement — byte counts, checksums, flash offse
 - flash map: `factory-uboot` 0x0–0x30000, `boot` 0x30000–0x50000, `firmware` 0x50000–0x7C0000
 - header: v3, `hw_id 0xc200005`, `kernel_ofs 0x200`, `fw_max_len 0x770000`
 - source: `openwrt/openwrt` add-device `86e7353bff2a`, PR #2623, target `ramips/mt76x8`
+
+## Planned, not published
+Reference figures for the planned Fast edition — not product facts yet, and not to be presented as
+shipped:
+- OpenWrt 25.12.6 (current stable; 24.10 is EOL)
+- stock 25.12.6 sysupgrade for this device: 6,095,129 B
+- firmware partition cap: 7,798,784 B (~1.66 MB headroom over the stock image)
+- target image ≤5.0 MB; overlay ≥2.5 MB free
+- LuCI HTTPS kept; HTTP→HTTPS delta 5.6 KB on 25.12.6
+- no checksums, final size, download link or hardware-boot claim exists for this edition yet
 
 ## The one action
 Download `tp_recovery.bin`. Everything else supports that click.

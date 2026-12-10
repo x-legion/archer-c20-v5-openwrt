@@ -24,6 +24,16 @@ Verify before you flash — the checks are in [`checksums.txt`](checksums.txt).
 
 ---
 
+## Editions
+
+| edition | status | what it is | first boot |
+|---|---|---|---|
+| **Recovery — v24.10.8** | **current, shipped** — [release v24.10.8](https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v24.10.8) | Pristine official 24.10.8 sysupgrade appended after both bootloader slots. Nothing pruned, nothing preconfigured. | LuCI at `192.168.1.1`, `root` with no password, Wi-Fi off. Set a password and enable the radios. |
+| **Fast — v25.12.6-c20v5-fast** | **planned — not yet built or published** | Pruned 25.12.6 Image Builder image with a baked config: both radios on, admin on LAN and Wi-Fi, no onboarding. | Open `http://192.168.1.1` from a LAN cable or a Wi-Fi client. No first-login steps. |
+
+Only the Recovery edition exists as a file today. The Fast edition has no image, final size,
+checksum or download yet; its build inputs are listed below.
+
 ## Why this file exists
 
 OpenWrt supports this board (`ramips/mt76x8`, device `tplink_archer-c20-v5`) but **cannot ship a
@@ -48,6 +58,35 @@ Header, read back out of the shipped file:
 version 3 · hw_id 0xc200005 · kernel_ofs 0x200 · rootfs_ofs 0x1F0E0C · fw_max_len 0x770000
 squashfs 4.0 · 1,354 inodes · bytes_used 3,634,744 == rootfs_len
 ```
+
+## How the header is merged
+
+The upstream recipe for this board, from
+[openwrt/openwrt PR #2623](https://github.com/openwrt/openwrt/pull/2623) (commit `86e7353bff2a`),
+verbatim:
+
+```bash
+dd if=/dev/zero of=tp_recovery.bin bs=196608 count=1
+dd if=tpl.bin of=tmp.bin bs=131584 count=1
+dd if=tmp.bin of=boot.bin bs=512 skip=1
+cat boot.bin >> tp_recovery.bin
+cat owrt.bin >> tp_recovery.bin
+```
+
+This repository uses the same shape with local dumps: `0x30000` of `factory-uboot`, `0x20000` of
+`boot` (both stock U-Boot 1.1.3, 0xFF-padded), then the unmodified sysupgrade. `0x50000` is 327,680
+bytes, and the file is exactly 327,680 bytes plus the sysupgrade.
+
+The 512-byte header is not written here. It is generated upstream by OpenWrt's `mktplinkfw2` and
+stays exactly as produced for layout `8MSUmtk`:
+
+```
+version 3 · hw_id 0xc200005 · hw_rev 0x1 · hw_rev_add 0x5
+kernel_ofs 0x200 · fw_max_len 0x770000 · boot_ofs 0 · boot_len 0
+```
+
+Nothing is patched or re-signed. The sysupgrade is appended byte-for-byte at `0x50000`; `verify.py`
+compares `d[0x50000:]` against it.
 
 ## Flash it in six steps
 
@@ -87,6 +126,84 @@ sudo python3 tftp-serve.py --bind 192.168.0.66
 ```
 
 The router asks for the file by name, so it must sit in the TFTP root as exactly `tp_recovery.bin`.
+
+## Planned Fast edition — build inputs
+
+**Status: planned / not yet built or published.** No image, checksum, size or download exists for
+this edition. The numbers below are targets and inputs, not results. 25.12.6 is the current stable
+release; 24.10 is EOL.
+
+Built with the OpenWrt 25.12.6 Image Builder, target `ramips/mt76x8`:
+
+```bash
+make image PROFILE=tplink_archer-c20-v5 \
+  PACKAGES="luci-ssl" \
+  DISABLED_SERVICES="urngd" \
+  FILES=files/
+```
+
+`PACKAGES` starts from `luci-ssl` and removes only kernel modules verified unused on this board;
+nothing else is dropped. `FILES=files/` carries the baked configuration and a fixed root password
+hash in `files/etc/shadow`.
+
+**Baked configuration**
+
+- LAN `192.168.1.1/24` with DHCP; WAN DHCP, with PPPoE available.
+- Both radios enabled on first boot: 2.4 GHz HT20, 5 GHz VHT40.
+- `br-lan` bridge; software flow offload on; SQM off.
+- `uhttpd` on `0.0.0.0:80` and `0.0.0.0:443`; LuCI HTTPS kept (the HTTP→HTTPS delta is 5.6 KB on
+  25.12.6).
+- Firewall: LAN input `ACCEPT`, rule `lan`→`80/443/tcp` `ACCEPT`, WAN input `REJECT`.
+- No first-login onboarding, no password-change flow, no radio-enable steps.
+
+**Admin access.** Reachable from Wi-Fi clients and from a LAN cable; blocked from WAN.
+
+**Size targets.** Target image ≤5.0 MB, overlay ≥2.5 MB free. Reference: the stock 25.12.6 sysupgrade
+for this device is 6,095,129 B, and the firmware partition cap is 7,798,784 B (about 1.66 MB
+headroom).
+
+The Fast edition will use the same assembly as the Recovery image: official header untouched, vendor
+bootloader dumps prefixed, sysupgrade appended. `verify.py` will gain `--sysupgrade` to compare the
+appended payload byte-for-byte.
+
+## Flux edition (planned, second variant)
+
+**Status: planned variant — not built, not published, not hardware-tested.** No image, final image
+size, checksum or download exists. This is a separate UI variant, not a replacement for the Recovery
+or Fast editions.
+
+**Verdict.** RISKY as the sole admin UI; viable as a second, clearly-labeled variant. Flux is a
+6-day-old project (as of 2026-12-10: repository created 2026-12-04, v0.1.9 on 2026-12-09, 14 stars,
+1 open issue, no security advisories, GPL-3.0-or-later), explicitly targeting OpenWrt 25.12.x. There
+are no field reports on mt76x8 or 8 MB devices — it is untested here, and not proven safe.
+
+**Architecture.** A prebuilt static Svelte SPA served by the stock `uhttpd`; actions go through
+`/ubus` + `rpcd`. No resident daemon. Distributed as `.apk` only, `PKGARCH:=all`, so `mipsel_24kc`
+is fine. Core apk: 333,510 B; `flux-full` meta package: 1,904 B. SPA payload: 276.5 KB gzip /
+765.5 KB raw.
+
+**Dependencies.** Core `flux` → `uhttpd`, `uhttpd-mod-ubus`, `rpcd`, `rpcd-mod-file`,
+`rpcd-mod-luci`, `ucode`, `ucode-mod-fs`, `ucode-mod-rtnl`. `flux-full` adds `rpcd-mod-iwinfo`,
+`rpcd-mod-rpcsys`, `px5g`, `cgi-io`, `etherwake`.
+
+**Recommended build shape (v1).** `flux-full` + `luci-base` only: drop `luci`, `luci-light`,
+`luci-ssl`, every `luci-mod-*`, every `luci-theme-*`, every `luci-app-*`. `luci-base` stays because
+it provides the `luci` ubus object Flux calls for `setPassword` and `getLEDs` (the timezone calls
+have a fallback). `luci-rpc` comes from `rpcd-mod-luci` and survives. Set
+`uhttpd.main.index_page='flux-home.html'` so `/` opens Flux. Flux becomes the default and only
+*visible* admin UI; `luci-base` is a small hidden runtime/break-glass provider (~151 KB compressed).
+Expected saving vs full LuCI: roughly 250–350 KB compressed — an estimate, not measured.
+
+**A true LuCI-free v1 is not recommended.** Removing `luci-base` breaks Flux's password change
+(`ubus call luci setPassword`) and the LED trigger picker, and `/` returns 404 unless `index_page` is
+repointed. Making that work needs a local fork or stub ucode plugin — no longer just the released
+apk.
+
+**HTTPS.** Add a `libustream-*` TLS provider + `px5g-mbedtls`; without it Flux cannot serve an HTTPS
+login.
+
+**Gaps vs LuCI.** No attended-sysupgrade/owut UI, no per-package advanced package flags, no granular
+switch-port/VLAN page, and no LuCI app ecosystem (SQM/mwan3 UI).
 
 ## Repository map
 

@@ -13,6 +13,15 @@
 You do **not** need to know what a terminal is, what TFTP means, or what a checksum does. You need
 one router, one cable, one laptop, and about twenty minutes.
 
+> [!NOTE]
+> **Which edition this walkthrough is for.** These steps flash the shipped **Recovery v24.10.8**
+> image: after it boots, you set the root password and turn the radios on yourself. The planned
+> **Fast v25.12.6** edition is **not built or published yet**; it will ship with Wi-Fi and admin
+> access preconfigured, so the first-login steps in Step 6 will not apply to it.
+>
+> A planned Flux edition (third-party WebUI) is judged risky as the sole admin UI and viable only as
+> a clearly-labeled extra; it is not built, published or hardware-tested.
+
 **This guide is written for both Windows and Linux.** Every step that differs between them has both
 versions, side by side, Windows first:
 
@@ -345,6 +354,24 @@ build the `boot.bin` described in the [README](README.md), and flash it with the
 through TP-Link web recovery at `192.168.0.1`.
 
 Keep `tp_recovery.bin` on your disk either way. It is the way back into OpenWrt.
+
+---
+
+## After flashing the planned Fast edition
+
+> [!NOTE]
+> **Planned / not yet built or published.** This section describes the intended behaviour of the
+> `v25.12.6-c20v5-fast` edition. It does not exist as a download yet.
+
+Once that image is flashed, the first boot is already configured:
+
+1. Connect by LAN cable, or join either Wi-Fi radio. Both radios are already on (2.4 GHz HT20, 5 GHz
+   VHT40).
+2. Open **`http://192.168.1.1`** (or **`https://192.168.1.1`**). LuCI answers on both ports.
+3. There is no first-login setup: no onboarding, no radio-enable step, no password-change flow. Sign
+   in with the image's baked admin credentials.
+4. Admin is reachable from LAN and Wi-Fi clients and blocked from WAN. LAN is `192.168.1.1/24` with
+   DHCP; WAN is DHCP, with PPPoE available.
 
 ---
 

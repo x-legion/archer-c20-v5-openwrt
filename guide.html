@@ -71,6 +71,15 @@ nothing assumed.</p>
 </blockquote>
 <p>You do <strong>not</strong> need to know what a terminal is, what TFTP means, or what a checksum does. You need
 one router, one cable, one laptop, and about twenty minutes.</p>
+<blockquote>
+<p>[!NOTE]
+<strong>Which edition this walkthrough is for.</strong> These steps flash the shipped <strong>Recovery v24.10.8</strong>
+image: after it boots, you set the root password and turn the radios on yourself. The planned
+<strong>Fast v25.12.6</strong> edition is <strong>not built or published yet</strong>; it will ship with Wi-Fi and admin
+access preconfigured, so the first-login steps in Step 6 will not apply to it.</p>
+<p>A planned Flux edition (third-party WebUI) is judged risky as the sole admin UI and viable only as
+a clearly-labeled extra; it is not built, published or hardware-tested.</p>
+</blockquote>
 <p><strong>This guide is written for both Windows and Linux.</strong> Every step that differs between them has both
 versions, side by side, Windows first:</p>
 <table>
@@ -453,6 +462,22 @@ TFTP, not the upgrade box. Never a bare sysupgrade file in the stock web UI.</p>
 build the <code>boot.bin</code> described in the <a href="README.md">README</a>, and flash it with the same TFTP method or
 through TP-Link web recovery at <code>192.168.0.1</code>.</p>
 <p>Keep <code>tp_recovery.bin</code> on your disk either way. It is the way back into OpenWrt.</p>
+<h2 id="after-flashing-the-planned-fast-edition">After flashing the planned Fast edition</h2>
+<blockquote>
+<p>[!NOTE]
+<strong>Planned / not yet built or published.</strong> This section describes the intended behaviour of the
+<code>v25.12.6-c20v5-fast</code> edition. It does not exist as a download yet.</p>
+</blockquote>
+<p>Once that image is flashed, the first boot is already configured:</p>
+<ol>
+<li>Connect by LAN cable, or join either Wi-Fi radio. Both radios are already on (2.4 GHz HT20, 5 GHz
+   VHT40).</li>
+<li>Open <strong><code>http://192.168.1.1</code></strong> (or <strong><code>https://192.168.1.1</code></strong>). LuCI answers on both ports.</li>
+<li>There is no first-login setup: no onboarding, no radio-enable step, no password-change flow. Sign
+   in with the image's baked admin credentials.</li>
+<li>Admin is reachable from LAN and Wi-Fi clients and blocked from WAN. LAN is <code>192.168.1.1/24</code> with
+   DHCP; WAN is DHCP, with PPPoE available.</li>
+</ol>
 <h2 id="honest-fine-print">Honest fine print</h2>
 <ul>
 <li>This image was assembled from the official OpenWrt <code>24.10.8</code> sysupgrade image and stock
@@ -477,6 +502,16 @@ through TP-Link web recovery at <code>192.168.0.1</code>.</p>
 </blockquote>
 <p>টার্মিনাল কী, TFTP কী, চেকসাম কী — এগুলো আগে থেকে জানার দরকার নেই। দরকার শুধু একটি রাউটার,
 একটি কেবল, একটি ল্যাপটপ আর মোটামুটি বিশ মিনিট সময়।</p>
+<blockquote>
+<p>[!NOTE]
+<strong>এই গাইডটি কোন সংস্করণের জন্য।</strong> এখানে বর্তমানে প্রকাশিত <strong>Recovery v24.10.8</strong> ইমেজ ফ্ল্যাশ
+করার ধাপ আছে — ইনস্টল হওয়ার পর root পাসওয়ার্ড সেট করা ও রেডিও চালু করা আপনাকেই করতে হবে।
+পরিকল্পিত <strong>Fast v25.12.6</strong> সংস্করণ এখনও তৈরি বা প্রকাশিত হয়নি; সেটিতে Wi-Fi ও অ্যাডমিন আগে
+থেকেই কনফিগার থাকবে, তাই ধাপ ৬-এর প্রথম-লগইনের কাজগুলো সেখানে প্রযোজ্য হবে না।</p>
+<p>তৃতীয় পক্ষের Flux WebUI ব্যবহার করা একটি পরিকল্পিত দ্বিতীয় ভ্যারিয়েন্টকে একমাত্র অ্যাডমিন UI
+হিসেবে ঝুঁকিপূর্ণ, শুধুমাত্র স্পষ্ট লেবেলযুক্ত অতিরিক্ত বিকল্প হিসেবে বাস্তবসম্মত মনে করা হচ্ছে;
+এটি এখনও তৈরি, প্রকাশিত বা হার্ডওয়্যারে পরীক্ষিত নয়।</p>
+</blockquote>
 <p><strong>এই গাইডটি Windows এবং Linux — দুটোর জন্যই লেখা।</strong> যে ধাপগুলোতে দুটোর মধ্যে পার্থক্য আছে, সেখানে
 দুটোই দেওয়া আছে, Windows আগে:</p>
 <table>
