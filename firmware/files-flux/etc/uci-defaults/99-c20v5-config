@@ -1,0 +1,72 @@
+#!/bin/sh
+# Baked optimized configuration for Archer C20 v5 (runs once on first boot).
+[ -f /etc/config/wireless ] || wifi config
+
+# Root password (baked; no first-login flow)
+sed -i 's|^root:[^:]*:|root:\$6\$c20v5fast\$YNr02.95myCGBjCkRynkDTiMS8zsXZv.tXdFaUbD0VaxgI/nj5OGwjzHd4a9db/xy/po66i1coMcheAnT7u6Y/:|' /etc/shadow
+
+# Network
+uci set network.lan.proto='static'
+uci set network.lan.ipaddr='192.168.1.1'
+uci set network.lan.netmask='255.255.255.0'
+uci set network.lan.device='br-lan'
+uci set network.wan.proto='dhcp'
+uci set dhcp.lan.interface='lan'
+uci set dhcp.lan.dhcpv4='server'
+uci set dhcp.lan.ignore='0'
+
+# Firewall: admin from LAN/Wi-Fi only, software flow offload on
+uci set firewall.@defaults[0].input='REJECT'
+uci set firewall.@defaults[0].output='ACCEPT'
+uci set firewall.@defaults[0].forward='REJECT'
+uci set firewall.@defaults[0].software_flow_offload='1'
+lan_zone=$(uci show firewall | sed -n "s/^firewall\.\(@zone\[[0-9]*\]\)\.name='lan'$/\1/p")
+wan_zone=$(uci show firewall | sed -n "s/^firewall\.\(@zone\[[0-9]*\]\)\.name='wan'$/\1/p")
+[ -n "$lan_zone" ] && { uci set firewall.$lan_zone.input='ACCEPT'; uci set firewall.$lan_zone.output='ACCEPT'; uci set firewall.$lan_zone.forward='REJECT'; }
+[ -n "$wan_zone" ] && { uci set firewall.$wan_zone.input='REJECT'; uci set firewall.$wan_zone.output='ACCEPT'; uci set firewall.$wan_zone.forward='REJECT'; }
+if ! uci show firewall | grep -q 'Allow-Admin-LAN'; then
+  sec=$(uci add firewall rule)
+  uci set firewall.$sec.name='Allow-Admin-LAN'
+  uci set firewall.$sec.src='lan'
+  uci set firewall.$sec.dest_port='80 443'
+  uci set firewall.$sec.proto='tcp'
+  uci set firewall.$sec.target='ACCEPT'
+fi
+
+# Web admin on all local addresses
+uci set uhttpd.main.listen_http='0.0.0.0:80'
+uci set uhttpd.main.listen_https='0.0.0.0:443'
+uci set uhttpd.main.index_page='flux-home.html'
+
+# System
+uci set system.@system[0].hostname='ArcherC20V5'
+uci set system.@system[0].timezone='UTC'
+uci set system.@system[0].zonename='UTC'
+
+# Radios on, bridged to LAN; 2.4 HT20, 5 GHz VHT40
+for d in $(uci show wireless | sed -n "s/^wireless\.\(radio[0-9]*\)\.band='\([^']*\)'$/\1:\2/p"); do
+  sec=${d%%:*}; band=${d##*:}
+  uci set wireless.$sec.disabled='0'
+  if [ "$band" = '2g' ]; then
+    uci set wireless.$sec.channel='auto'; uci set wireless.$sec.htmode='HT20'
+  else
+    uci set wireless.$sec.channel='36'; uci set wireless.$sec.htmode='VHT40'; uci set wireless.$sec.country='US'
+  fi
+done
+for s in $(uci show wireless | sed -n "s/^wireless\.\([^.=]*\)\.mode='ap'$/\1/p"); do
+  uci set wireless.$s.disabled='0'
+  uci set wireless.$s.network='lan'
+  uci set wireless.$s.mode='ap'
+  uci set wireless.$s.ssid='OpenWrt-C20V5'
+  uci set wireless.$s.encryption='psk2'
+  uci set wireless.$s.key='openwrt-c20v5'
+done
+
+uci commit network
+uci commit dhcp
+uci commit firewall
+uci commit uhttpd
+uci commit system
+uci commit wireless
+rm -f /etc/uci-defaults/99-c20v5-config
+exit 0

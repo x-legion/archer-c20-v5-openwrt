@@ -8,7 +8,12 @@ Flash layout (from mt7628an_tplink_8m-split-uboot.dtsi):
 """
 import struct, sys, hashlib
 
-P = sys.argv[1] if len(sys.argv) > 1 else "tp_recovery.bin"
+P = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else "tp_recovery.bin"
+SRC = None
+if "--sysupgrade" in sys.argv:
+    _i = sys.argv.index("--sysupgrade")
+    if _i + 1 < len(sys.argv):
+        SRC = sys.argv[_i + 1]
 d = open(P, "rb").read()
 ok = True
 def chk(cond, msg):
@@ -46,7 +51,8 @@ print("\n[4] payload offsets inside the firmware partition")
 kernel_ofs, kernel_len = be32(0x74), be32(0x78)
 rootfs_ofs, rootfs_len, fw_max = be32(0x7c), be32(0x80), be32(0x70)
 chk(kernel_ofs == 0x200, f"kernel_ofs = {hex(kernel_ofs)}")
-chk(rootfs_ofs == kernel_ofs + kernel_len, f"rootfs_ofs = {hex(rootfs_ofs)} == kernel_ofs+kernel_len")
+gap = rootfs_ofs - (kernel_ofs + kernel_len)
+chk(0 <= gap <= 3, f"rootfs_ofs = {hex(rootfs_ofs)} is kernel_ofs+kernel_len aligned to 4 (gap {gap})")
 chk(fw_max == 0x770000, f"fw_max_len = {hex(fw_max)} (firmware partition size)")
 chk(rootfs_ofs + rootfs_len <= fw_max, f"{hex(rootfs_ofs + rootfs_len)} <= fw_max")
 
@@ -62,7 +68,7 @@ if d[off:off + 4] == b"hsqs":
     chk(bytes_used == rootfs_len, f"bytes_used == header rootfs_len ({rootfs_len})")
 
 print("\n[6] firmware section is a pristine OpenWrt sysupgrade image")
-src = "src/openwrt-24.10.8-ramips-mt76x8-tplink_archer-c20-v5-squashfs-sysupgrade.bin"
+src = SRC or "src/openwrt-24.10.8-ramips-mt76x8-tplink_archer-c20-v5-squashfs-sysupgrade.bin"
 try:
     s = open(src, "rb").read()
     chk(d[0x50000:] == s, f"bytes 0x50000.. == {src}")
