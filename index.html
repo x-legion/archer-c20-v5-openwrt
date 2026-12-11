@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tp_recovery.bin — OpenWrt for the TP-Link Archer C20 v5</title>
-<meta name="description" content="A verified TFTP recovery image that installs OpenWrt 24.10.8 on the TP-Link Archer C20 v5. 6,029,627 bytes, checksums and flash map included, plus a beginner's flashing guide.">
+<meta name="description" content="Verified TFTP recovery images for the TP-Link Archer C20 v5: legacy OpenWrt 24.10.8 plus preconfigured 25.12.6 Fast (LuCI) and Flux editions. Sizes, checksums and flash map included.">
 <meta name="page-type" content="product">
 <meta name="site-kind" content="tech">
 <meta name="theme-color" content="#eeeeeb">
@@ -27,19 +27,25 @@
     font-family:var(--font-mono); font-size:.78rem; color:var(--p-muted);
   }
   .edition-pill b{font-weight:500; color:var(--p-ink)}
+  .edition-pill a{color:var(--p-ink); text-decoration:none; border-bottom:1px solid var(--rule-strong)}
+  .edition-pill a:hover{border-bottom-color:var(--p-ink)}
   .edition-pill .dot{display:inline-block; width:6px; height:6px; margin-right:7px;
     border-radius:50%; background:var(--p-accent); vertical-align:middle}
-  .editions .why-grid{align-items:stretch}
-  .edition-card{display:grid; gap:10px; align-content:start}
+  .editions-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:var(--gap); align-items:stretch}
+  .edition-card{display:flex; flex-direction:column; gap:10px}
   .edition-card p{margin:0}
   .edition-tag{font-size:.72rem; letter-spacing:.04em; text-transform:uppercase; color:var(--p-accent)}
-  .edition-tag.is-planned{color:var(--p-muted)}
+  .edition-tag.is-released{color:var(--p-muted)}
   .edition-links{margin-top:2px; font-size:.8125rem; color:var(--p-muted)}
+  .edition-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:6px}
+  .edition-actions .btn{min-height:42px; padding:0 15px; font-size:.875rem}
   .edition-flux{margin-top:clamp(24px,3.4vh,36px); padding-top:clamp(16px,2.4vh,24px);
     border-top:1px solid var(--rule); font-size:.9375rem; color:var(--p-muted); max-width:68ch}
   .edition-flux b{color:var(--p-ink); font-weight:600}
   .after-note{margin-top:clamp(18px,2.6vh,26px); max-width:64ch}
   .after-note + .after-grid{margin-top:clamp(22px,3.2vh,34px)}
+  @media (max-width:1024px){.editions-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -74,14 +80,16 @@
           TFTP, hold the reset button, and the router installs itself.
         </p>
         <div class="hero-act">
-          <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+          <a class="btn btn-solid" href="tp_recovery.bin" download>Download Recovery v24.10.8</a>
           <a class="btn btn-line" href="guide.html">Read the beginner's guide</a>
         </div>
         <p class="hero-alt">বাংলায় পড়তে চান? <a class="link-u" href="guide.html?lang=bn" lang="bn">বাংলা গাইড</a></p>
         <p class="hero-note">OpenWrt 24.10.8 · MT7628NN · 8 MiB flash · built from upstream, checked byte by byte</p>
         <p class="edition-pill">
-          <span><span class="dot" aria-hidden="true"></span>Current · <b>Recovery v24.10.8</b></span>
-          <span>Planned · <b>Fast v25.12.6</b></span>
+          <span><span class="dot" aria-hidden="true"></span>Current: <b>Recovery v24.10.8</b></span>
+          <span>New:
+            <a href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-fast"><b>Fast</b></a> ·
+            <a href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-flux"><b>Flux</b></a></span>
         </p>
       </div>
 
@@ -301,33 +309,54 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
   <!-- ─────────────────────────────── 7 · editions ──────────────────────────── -->
   <section class="sec editions" id="editions" aria-labelledby="editions-h">
     <div class="wrap">
-      <h2 id="editions-h">Two editions, one board.</h2>
-      <div class="why-grid">
+      <h2 id="editions-h">Three editions, one board.</h2>
+      <div class="editions-grid">
         <div class="after-aside edition-card">
-          <p class="mono edition-tag">Current · shipped</p>
+          <p class="mono edition-tag">Current legacy · shipped</p>
           <h3>Recovery — v24.10.8</h3>
           <p>Pristine official 24.10.8 sysupgrade appended after both bootloader slots. Nothing is
             pruned or preconfigured: first login is <span class="mono">root</span> with no password,
             and both radios start off.</p>
-          <p class="edition-links"><a class="link-u" href="tp_recovery.bin" download>tp_recovery.bin</a> ·
-            <a class="link-u" href="#file">checksums</a> ·
-            <a class="link-u" href="guide.html">first-login walkthrough</a></p>
+          <p class="edition-links"><span class="mono">6,029,627 B</span> · md5
+            <span class="mono">399e7e56…b32d0</span> · <a class="link-u" href="#file">checksums</a></p>
+          <div class="edition-actions">
+            <a class="btn btn-solid" href="tp_recovery.bin" download>Download Recovery</a>
+            <a class="btn btn-line" href="guide.html">Legacy guide</a>
+          </div>
         </div>
         <div class="after-aside edition-card">
-          <p class="mono edition-tag is-planned">Planned · not yet built or published</p>
+          <p class="mono edition-tag is-released">Released</p>
           <h3>Fast — v25.12.6-c20v5-fast</h3>
-          <p>Pruned 25.12.6 Image Builder image with a baked config: admin on LAN and Wi-Fi, both
-            radios already on, no first-login steps. Target ≤5.0 MB, overlay ≥2.5 MB free.</p>
-          <p class="edition-links">No image, checksum or download yet — see
-            <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt#editions">README editions</a> for the build inputs.</p>
+          <p>25.12.6 Image Builder image with LuCI over HTTPS. Preconfigured: both radios on, admin
+            on LAN and Wi-Fi, no first-login steps.</p>
+          <p class="edition-links"><span class="mono">tp_recovery.bin 6,422,809 B</span> ·
+            <span class="mono">sysupgrade 6,095,129 B</span> · sha256
+            <span class="mono">60b6c2f7…068129</span></p>
+          <div class="edition-actions">
+            <a class="btn btn-solid" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/download/v25.12.6-c20v5-fast/tp_recovery.bin" download>Download Fast</a>
+            <a class="btn btn-line" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-fast">Release</a>
+          </div>
+        </div>
+        <div class="after-aside edition-card">
+          <p class="mono edition-tag is-released">Released</p>
+          <h3>Flux — v25.12.6-c20v5-flux</h3>
+          <p>Flux v0.2.0 as the default UI plus a hidden <span class="mono">luci-base</span> runtime;
+            no LuCI UI modules, themes or apps. Same baked network, radios and admin.</p>
+          <p class="edition-links"><span class="mono">tp_recovery.bin 6,619,417 B</span> ·
+            <span class="mono">sysupgrade 6,291,737 B</span> · sha256
+            <span class="mono">75ac14c6…f802bd</span></p>
+          <div class="edition-actions">
+            <a class="btn btn-solid" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/download/v25.12.6-c20v5-flux/tp_recovery.bin" download>Download Flux</a>
+            <a class="btn btn-line" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-flux">Release</a>
+          </div>
         </div>
       </div>
-      <p class="edition-flux"><b>Flux edition — planned second variant, evaluating.</b> A separate
-        image using the third-party Flux WebUI, built as <span class="mono">flux-full</span> plus a
-        hidden <span class="mono">luci-base</span>. It is risky as the sole admin UI and viable only
-        as a clearly-labeled extra; no field reports on mt76x8 / 8 MB devices. Not built, not
-        published, not hardware-tested. Details:
-        <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt#flux-edition-planned-second-variant">README</a>.</p>
+      <p class="edition-flux"><b>Flux edition — released, second variant.</b> Flux v0.2.0 is the
+        default and only visible admin UI, with <span class="mono">luci-base</span> kept hidden for
+        password and LED calls. It is a young third-party UI with no field reports on mt76x8 / 8 MB
+        devices; treat it as a clearly-labeled extra, not the sole admin UI. See the
+        <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-flux">release</a>
+        and the <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt#flux-edition-released-second-variant">README</a>.</p>
     </div>
   </section>
 
@@ -335,9 +364,10 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
   <section class="sec after" id="after" aria-labelledby="after-h">
     <div class="wrap">
       <h2 id="after-h">The first ten minutes in OpenWrt.</h2>
-      <p class="after-note small">These four steps are for the shipped <b>Recovery v24.10.8</b>
-        edition: root with no password, radios off. The planned <b>Fast v25.12.6</b> edition has admin
-        reachable on LAN and Wi-Fi with no first-login steps, so none of this applies to it.</p>
+      <p class="after-note small">These four steps are for the legacy <b>Recovery v24.10.8</b> edition
+        only: root with no password, radios off. The released <b>Fast</b> and <b>Flux</b> 25.12.6
+        editions are preconfigured — admin at <span class="mono">http://192.168.1.1</span> from LAN or
+        Wi-Fi, both radios on, no first-login steps — so none of this applies to them.</p>
       <div class="after-grid">
         <ol class="after-steps">
           <li>
@@ -378,23 +408,24 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
   <section class="close" id="get" aria-labelledby="close-h">
     <div class="wrap">
       <h2 id="close-h">Everything is in the repository.</h2>
-      <p class="close-lede">The image, the checksums, the checker, the TFTP server and the long-form
-        guide. Fork it, mirror it, host it on your own LAN — a recovery file you cannot reach is not a
-        recovery file.</p>
+      <p class="close-lede">The images, their checksums, the checker, the TFTP server and the
+        long-form guide. Fork it, mirror it, host it on your own LAN — a recovery file you cannot
+        reach is not a recovery file.</p>
       <div class="close-act">
-        <a class="btn btn-solid" href="tp_recovery.bin" download>Download the image</a>
+        <a class="btn btn-solid" href="tp_recovery.bin" download>Download Recovery v24.10.8</a>
         <a class="btn btn-line" href="https://github.com/x-legion/archer-c20-v5-openwrt">Open the repository</a>
       </div>
-      <p class="close-alt">Prefer GitHub's own download page? The same file is attached to
-        <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v24.10.8">release v24.10.8</a>,
-        with <span class="mono">checksums.txt</span>, <span class="mono">verify.py</span> and
-        <span class="mono">tftp-serve.py</span> beside it.</p>
+      <p class="close-alt">The legacy file is attached to
+        <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v24.10.8">release v24.10.8</a>.
+        The new pairs are on the
+        <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-fast">Fast</a> and
+        <a class="link-u" href="https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-flux">Flux</a> releases.</p>
       <div class="close-verified">
-        <span>md5 <b>399e7e56b4edd3ea467a90462f7b32d0</b></span>
-        <span>sha256 <b>f2c96338d76590d2552ca75e7d23f38bc09149b688f95fcc8fc2e642a887abb4</b></span>
+        <span>legacy md5 <b>399e7e56b4edd3ea467a90462f7b32d0</b></span>
+        <span>legacy sha256 <b>f2c96338d76590d2552ca75e7d23f38bc09149b688f95fcc8fc2e642a887abb4</b></span>
       </div>
       <dl class="close-files">
-        <div><dt><a class="link-u mono" href="tp_recovery.bin" download>tp_recovery.bin</a></dt><dd>the image · 6.0 MB</dd></div>
+        <div><dt><a class="link-u mono" href="tp_recovery.bin" download>tp_recovery.bin</a></dt><dd>legacy image · 6.0 MB</dd></div>
         <div><dt><a class="link-u mono" href="guide.html">guide.html</a></dt><dd>beginner's walkthrough · EN / বাংলা</dd></div>
         <div><dt><a class="link-u mono" href="GUIDE.bn.md">GUIDE.bn.md</a></dt><dd lang="bn">বাংলা গাইড</dd></div>
         <div><dt><a class="link-u mono" href="checksums.txt">checksums.txt</a></dt><dd>md5 and sha256</dd></div>
@@ -407,10 +438,11 @@ certutil -hashfile tp_recovery.bin MD5   <span class="c"># windows</span></code>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p>Assembled from <a class="link-u" href="https://downloads.openwrt.org/releases/24.10.8/targets/ramips/mt76x8/">OpenWrt 24.10.8</a>
-      and the stock bootloader, following <a class="link-u" href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt #2623</a>.</p>
-    <p>Not affiliated with TP-Link or the OpenWrt project. Structure verified byte by byte; not yet
-      booted on physical hardware by its maintainer.</p>
+    <p>Legacy Recovery assembled from <a class="link-u" href="https://downloads.openwrt.org/releases/24.10.8/targets/ramips/mt76x8/">OpenWrt 24.10.8</a>;
+      Fast and Flux built from the <a class="link-u" href="https://downloads.openwrt.org/releases/25.12.6/targets/ramips/mt76x8/">OpenWrt 25.12.6</a>
+      Image Builder. All follow <a class="link-u" href="https://github.com/openwrt/openwrt/pull/2623">openwrt/openwrt #2623</a>.</p>
+    <p>Not affiliated with TP-Link or the OpenWrt project. Structures verified byte by byte; no image
+      booted on physical hardware by the maintainer. Flux is a young third-party UI.</p>
   </div>
 </footer>
 

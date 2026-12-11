@@ -2,28 +2,40 @@
 
 ## Product
 A single-purpose distribution for one board: `tp_recovery.bin`, a TFTP recovery image that installs
-OpenWrt 24.10.8 on the **TP-Link Archer C20 v5 (US/EU)** — one of the few cheap 8 MiB / 64 MiB
-MT7628 routers that OpenWrt supports but cannot ship a recovery image for, because the vendor
-bootloader is not redistributable.
+OpenWrt on the **TP-Link Archer C20 v5 (US/EU)** — one of the few cheap 8 MiB / 64 MiB MT7628
+routers that OpenWrt supports but cannot ship a recovery image for, because the vendor bootloader is
+not redistributable. Three editions: legacy 24.10.8, and preconfigured 25.12.6 Fast and Flux.
 
-The site is a **distribution page and guide** in one: download the verified file, understand what is
+The site is a **distribution page and guide** in one: download a verified file, understand what is
 inside it, and follow the steps to flash it without bricking the unit.
 
 ## Editions
-- **Recovery — v24.10.8** (current, shipped): pristine upstream sysupgrade plus both bootloader
-  slots; first-login setup required (root password, radios off).
-- **Fast — v25.12.6-c20v5-fast** (planned / not yet built or published): pruned Image Builder image,
-  admin preconfigured on LAN and Wi-Fi, both radios on, no first-login steps.
-- **Flux edition — planned, second variant** (not built, not published, not hardware-tested): risky as the
-  sole UI but viable as a clearly-labeled extra, built as `flux-full` plus a hidden `luci-base`, with
-  no field reports on mt76x8 / 8 MB devices.
+- **Recovery — v24.10.8** (current legacy, shipped): pristine upstream sysupgrade plus both
+  bootloader slots; first-login setup required (root password, radios off).
+- **Fast — v25.12.6-c20v5-fast** (released): 25.12.6 Image Builder image with LuCI over HTTPS;
+  preconfigured on LAN and Wi-Fi, both radios on, no first-login steps.
+- **Flux — v25.12.6-c20v5-flux** (released): Flux v0.2.0 as the default UI plus a hidden
+  `luci-base` ubus runtime; same baked network/radio/admin config. Young third-party UI, no mt76x8
+  field reports.
 
-## Next edition
-**Planned / not yet built or published.** `v25.12.6-c20v5-fast` targets the current stable OpenWrt
-25.12.6 (24.10 is EOL), built with the Image Builder and reduced to a target of ≤5.0 MB with ≥2.5 MB
-free overlay. It keeps LuCI over HTTPS and bakes the LAN/WAN, radio, firewall and admin settings so
-the first boot needs no onboarding. No image, checksum, size, download link or hardware test exists
-yet.
+## 25.12.6 editions (published)
+Both are published from the official OpenWrt 25.12.6 Image Builder (`PROFILE=tplink_archer-c20-v5`),
+with the official `mktplinkfw2` header (layout `8MSUmtk`), vendor U-Boot dumps prefixed, and the
+payload appended byte-identically. Each pair verifies with
+`python3 verify.py tp_recovery.bin --sysupgrade <sysupgrade.bin>` → `RESULT: PASS`. Neither has been
+hardware-booted by the maintainer.
+
+- **Fast** — [release](https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-fast) ·
+  `tp_recovery.bin` 6,422,809 B · md5 `f86a7cd293da5aec6a3e09713385d837` · sha256
+  `60b6c2f78813688674e4c3bb527be1bebcf23c478eda255dd8cc8d2d6d068129`; sysupgrade 6,095,129 B ·
+  sha256 `e8146f48885f458e696351cbe05e60c070c963a11f7be11a1ff0db29bab4bc20`
+- **Flux** — [release](https://github.com/x-legion/archer-c20-v5-openwrt/releases/tag/v25.12.6-c20v5-flux) ·
+  `tp_recovery.bin` 6,619,417 B · md5 `38bb33e88b46f2a645b402467ace20e0` · sha256
+  `75ac14c6f1280a57d59640a45972885b18738b5df98915fca758efbeddf802bd`; sysupgrade 6,291,737 B ·
+  sha256 `42d5f604b5d49fd2bbbf65e789fdbec8029db2bd2bd133b74938efc6bee50de4`
+
+The earlier ≤5.0 MB design target was not met: the published sysupgrades are 6.0 MB and 6.3 MB, both
+within the 7,798,784 B firmware partition cap (~1.66 MB headroom at the larger size).
 
 ## Who it serves
 Someone holding a C20 v5 — usually stock and unusable, or half-bricked by a bad flash — a laptop, an
@@ -42,18 +54,8 @@ procedure. Trust is built by measurement — byte counts, checksums, flash offse
 - header: v3, `hw_id 0xc200005`, `kernel_ofs 0x200`, `fw_max_len 0x770000`
 - source: `openwrt/openwrt` add-device `86e7353bff2a`, PR #2623, target `ramips/mt76x8`
 
-## Planned, not published
-Reference figures for the planned Fast edition — not product facts yet, and not to be presented as
-shipped:
-- OpenWrt 25.12.6 (current stable; 24.10 is EOL)
-- stock 25.12.6 sysupgrade for this device: 6,095,129 B
-- firmware partition cap: 7,798,784 B (~1.66 MB headroom over the stock image)
-- target image ≤5.0 MB; overlay ≥2.5 MB free
-- LuCI HTTPS kept; HTTP→HTTPS delta 5.6 KB on 25.12.6
-- no checksums, final size, download link or hardware-boot claim exists for this edition yet
-
 ## The one action
-Download `tp_recovery.bin`. Everything else supports that click.
+Pick an edition and download its `tp_recovery.bin`. Everything else supports that click.
 
 ## Truth constraints
 No invented testimonials, no "supported devices" beyond the C20 v5, no claims of tested hardware
